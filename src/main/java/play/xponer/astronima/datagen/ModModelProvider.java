@@ -83,12 +83,27 @@ public class ModModelProvider extends ModelProvider {
      * {@code createNonTemplateHorizontalBlock} already uses for the telescope), wired to
      * {@link BlockStateProperties#AGE_3} directly.
      */
+    /**
+     * Four growth stages, and a real melanin-dark variant of the mature one — a radiation-hardened
+     * plant expressing a real fungal melanin gene reads visibly different (design/gene-sequencer.md
+     * §3e), but only at maturity: hardening is set on an already-mature plant, and an earlier
+     * regrowth stage is not yet the moment that real decision gets checked (§6's own named cut).
+     */
     private static void hydroponicCrop(BlockModelGenerators blockModels) {
         Block crop = ModBlocks.HYDROPONIC_CROP.get();
-        var dispatch = PropertyDispatch.initial(BlockStateProperties.AGE_3)
-                .generate(age -> BlockModelGenerators.plainVariant(
-                        net.minecraft.client.data.models.model.ModelLocationUtils
-                                .getModelLocation(crop, "_stage" + age)));
+        PropertyDispatch.C2<MultiVariant, Integer, Boolean> dispatch = PropertyDispatch
+                .initial(BlockStateProperties.AGE_3, play.xponer.astronima.block.HydroponicCropBlock.RADIATION_HARDENED);
+        for (int age = 0; age <= play.xponer.astronima.sim.chem.HydroponicGrowth.MAX_AGE; age++) {
+            MultiVariant normal = BlockModelGenerators.plainVariant(
+                    net.minecraft.client.data.models.model.ModelLocationUtils
+                            .getModelLocation(crop, "_stage" + age));
+            dispatch = dispatch.select(age, false, normal);
+            boolean hasHardenedModel = age == play.xponer.astronima.sim.chem.HydroponicGrowth.MAX_AGE;
+            dispatch = dispatch.select(age, true, hasHardenedModel
+                    ? BlockModelGenerators.plainVariant(net.minecraft.client.data.models.model.ModelLocationUtils
+                            .getModelLocation(crop, "_stage" + age + "_hardened"))
+                    : normal);
+        }
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(crop).with(dispatch));
     }
 
@@ -616,6 +631,9 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.ACOUSTIC_FOAM.get());
         blockModels.createNonTemplateHorizontalBlock(ModBlocks.SLEEPING_BAG.get());
         blockModels.registerSimpleFlatItemModel(ModBlocks.SLEEPING_BAG.get());
+        blockModels.createNonTemplateHorizontalBlock(ModBlocks.LBNP_SLEEPING_BAG.get());
+        blockModels.registerSimpleFlatItemModel(ModBlocks.LBNP_SLEEPING_BAG.get());
+        blockModels.createTrivialCube(ModBlocks.EXERCISE_EQUIPMENT.get());
         blockModels.createTrivialCube(ModBlocks.WATER_ELECTROLYZER.get());
         blockModels.createTrivialCube(ModBlocks.SABATIER_REACTOR.get());
         blockModels.createTrivialCube(ModBlocks.BOSCH_REACTOR.get());
@@ -705,6 +723,7 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.SILICA_AEROGEL.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.RTG_CORE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.GEIGER_COUNTER.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.SOLAR_STORM_FORECASTER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.MAGNESIUM_OXIDE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SLAG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SILICON_ELECTRODE.get(), ModelTemplates.FLAT_ITEM);
@@ -734,6 +753,7 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.LETTUCE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.CROP_WASTE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.FERTILIZER.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.GENE_SEQUENCER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SULFURIC_ACID.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.AMMONIA_CANISTER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.AMMONIA_CANISTER_EMPTY.get(), ModelTemplates.FLAT_ITEM);

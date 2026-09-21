@@ -197,6 +197,56 @@ dependencies {
     jarJar(implementation("com.lowdragmc.photon:photon-neoforge-26.1:${photon_version}")) { transitive = false }
 
     errorprone 'com.google.errorprone:error_prone_core:2.50.0'
+
+    // The sim package is MC-agnostic on purpose; these tests run without booting the game.
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    // Reading the generated data files in tests. Minecraft ships gson but does not
+    // expose it to the test source set, and asserting on real JSON beats asserting on
+    // the builder that produced it — what ships is the file.
+    testImplementation 'com.google.code.gson:gson:2.11.0'
+    // warned a codec dependency would make classes untestable; adding it to tests only is the
+    // alternative that keeps the fixture honest (testing the codec, not a test-local copy)
+    // without touching what sim/ may import.
+    testImplementation 'com.mojang:datafixerupper:8.0.16'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+
+    // Some guards audit the source tree itself - which readout reads which data slot, which
+    // picture has an overlap test. Gradle only knows about the compiled classes, so it happily
+    // served those tests FROM-CACHE while the very files they inspect had changed underneath
+    // them. A guard that can be answered from a stale cache is not a guard. Declaring the trees
+    // as inputs makes any source edit re-run them.
+    inputs.dir("src/main/java").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir("src/test/java").withPathSensitivity(PathSensitivity.RELATIVE)
+    // And the resources, because the codex guards read the shipped guides and diagrams
+    // straight off disk. Missed on the first pass: a new page was written, the suite went
+    // green in under a second, and nothing had been checked.
+    inputs.dir("src/main/resources").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir("src/generated/resources").withPathSensitivity(PathSensitivity.RELATIVE)
+    // And the two trees outside src/ that guards also read: the design documents
+    // (DesignIndexTest) and the generators (CodexDiagramFreshnessTest, CodexPortTest, which shell
+    // out to tools/textures.py). Found the same way as the line above and by the same mistake -
+    // a design document lost its status line, the suite was served UP-TO-DATE, and the guard
+    // written that same hour reported green on the very file it was written to catch.
+    inputs.dir("design").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir("tools").withPathSensitivity(PathSensitivity.RELATIVE)
+    // A third occurrence of the same lesson (rule 71): ArchitectureRulesTest reads PLAN.md
+    // itself straight off disk to check the rule numbering and keyword-scan rule 12's own
+    // documents. A root file, not under either tree above, so it was invisible to Gradle even
+    // after both prior fixes - confirmed by editing PLAN.md and getting UP-TO-DATE back.
+    inputs.file("PLAN.md").withPathSensitivity(PathSensitivity.RELATIVE)
+
+    // Rule 13's own guard concatenates every file under src/main/java into one string and runs
+    // a \b<name>\b search per sim/ class against it. That is backtracking regex over a
+    // multi-megabyte input, and Java's regex engine recurses per backtrack rather than
+    // iterating - large enough source (crossed once the LDLib2 screens landed, each carrying a
+    // sizeable embedded LSS stylesheet) overflows the default 512KB-ish thread stack before the
+    // match resolves, which is a JVM sizing limit, not a wrong regex or a wrong guard.
+    jvmArgs '-Xss8m'
 }
 
 // Only the two checks that catch a non-exhaustive enum switch statement — not Error Prone's
@@ -209,6 +259,28 @@ tasks.withType(JavaCompile).configureEach {
         check("MissingCasesInEnumSwitch", net.ltgt.gradle.errorprone.CheckSeverity.ERROR)
         check("UnnecessaryDefaultInEnumSwitch", net.ltgt.gradle.errorprone.CheckSeverity.ERROR)
     }
+}
+
+// A browsable crafting tree, generated straight from CraftingTree.java rather than kept as a
+// second hand-written list — so it cannot go stale the way a wiki page would. See
+// CraftingDump's own doc for why it never needs editing again once written.
+tasks.register("dumpCraftingTree", JavaExec) {
+    group = "astronima"
+    description = "Writes build/reports/crafting-tree.html: every recipe, browsable without launching the game."
+    dependsOn tasks.named("testClasses")
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "play.xponer.astronima.tools.CraftingDump"
+}
+
+// Applies templated fixes for a narrow, named set of mechanically-safe gap classes that the
+// guard tests (LootCoverageTest and friends) can detect but must never fix themselves — a test
+// that rewrites the code it is checking can never go red under a mutation (rule 12's whole
+// discipline depends on that), so remediation lives here instead: a separate, explicitly
+// invoked step, never run as a side effect of `test`. See tools/autofix.py and PLAN.md rule 120.
+tasks.register("fix", Exec) {
+    group = "astronima"
+    description = "Applies safe, templated fixes for known gap classes (tools/autofix.py) and logs them to tools/AUTOFIX_LOG.md. Run ./gradlew test afterward to confirm the gap is actually closed."
+    commandLine "python", "tools/autofix.py"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

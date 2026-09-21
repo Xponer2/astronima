@@ -198,6 +198,18 @@ public final class ModDataComponents {
                     .persistent(play.xponer.astronima.item.PetriDishItem.CODEC)
                     .build());
 
+    /**
+     * What a gene sequencer is carrying — the same "the item is the notebook" reasoning
+     * {@link #CULTURE} already carries, here for a real mold scraping run through PCR and read
+     * against a real gel (design/gene-sequencer.md §3c).
+     */
+    public static final DeferredHolder<DataComponentType<?>,
+            DataComponentType<play.xponer.astronima.sim.gene.GeneticSample>> GENETIC_SAMPLE =
+            COMPONENTS.register("genetic_sample", () -> DataComponentType
+                    .<play.xponer.astronima.sim.gene.GeneticSample>builder()
+                    .persistent(play.xponer.astronima.item.GeneSequencerItem.CODEC)
+                    .build());
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<WireCoil>> WIRE_COIL =
             COMPONENTS.register("wire_coil", () -> DataComponentType.<WireCoil>builder()
                     .persistent(WireCoil.CODEC)

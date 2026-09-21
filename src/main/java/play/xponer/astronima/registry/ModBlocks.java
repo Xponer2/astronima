@@ -313,6 +313,23 @@ public final class ModBlocks {
                             .sound(SoundType.WOOL).noOcclusion());
 
     /**
+     * Lower Body Negative Pressure bag — the real, partial "halts" counter to osteopenia
+     * (design/gravity-debt.md §3). See {@link play.xponer.astronima.block.LbnpSleepingBagBlock}.
+     */
+    public static final DeferredBlock<play.xponer.astronima.block.LbnpSleepingBagBlock> LBNP_SLEEPING_BAG =
+            BLOCKS.registerBlock("lbnp_sleeping_bag", play.xponer.astronima.block.LbnpSleepingBagBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_ORANGE).strength(0.2f)
+                            .sound(SoundType.WOOL).noOcclusion());
+
+    /**
+     * Real countermeasure exercise equipment — the real, partial "slow" counter to osteopenia
+     * (design/gravity-debt.md §3). See {@link play.xponer.astronima.block.ExerciseEquipmentBlock}.
+     */
+    public static final DeferredBlock<play.xponer.astronima.block.ExerciseEquipmentBlock> EXERCISE_EQUIPMENT =
+            BLOCKS.registerBlock("exercise_equipment", play.xponer.astronima.block.ExerciseEquipmentBlock::new,
+                    p -> p.mapColor(MapColor.METAL).strength(2.5f).sound(SoundType.METAL));
+
+    /**
      * Water electrolysis: {@code 2 H2O -> 2 H2 + O2}, vented into the sealed room this sits in.
      * See {@code design/chemistry-loop.md}.
      */

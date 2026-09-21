@@ -282,6 +282,10 @@ public final class CraftingTree {
                 "Polyethylene panelling for an interior wall. A real building material today; the sound-dampening physics it is named for is still unbuilt, named in BACKLOG.md rather than faked."),
                 Map.entry("astronima:sleeping_bag",
                 "The mod's first respawn point. Use it like a bed: it sets where you wake up, and skips the night if it is one."),
+                Map.entry("astronima:lbnp_sleeping_bag",
+                "A sleeping bag built around real Lower Body Negative Pressure gear: sleep in it under low gravity and it halts new bone loss for that stretch, though it does not undo what has already accrued."),
+                Map.entry("astronima:exercise_equipment",
+                "Real countermeasure exercise. A timed session claws back some accumulated bone loss from low gravity - active and ongoing, not a one-time fix."),
                 Map.entry("astronima:water_electrolyzer",
                 "Real electrolysis: a water bottle in, hydrogen and oxygen out, vented into the sealed room this sits in. The hydrogen is the Sabatier reactor's own reagent - build the two in the same room and the loop closes."),
                 Map.entry("astronima:sabatier_reactor",
@@ -314,6 +318,8 @@ public final class CraftingTree {
                 "Real anaerobic digestion: bacteria break down organic waste with no oxygen into real biogas (roughly 60% methane, 40% CO2) and real fertilizer. Runs with no power at all - real digestion feeds on the waste's own chemical potential, not electricity or light."),
                 Map.entry("astronima:fertilizer",
                 "Real digestate - nitrogen/phosphorus/potassium-bearing fertilizer, the digester's own real second product. No consumer for it yet in this mod."),
+                Map.entry("astronima:gene_sequencer",
+                "A real reusable instrument. Right-click a mature mold colony to take a real scraping, then use it in hand to run real PCR and read a real gel - a verified marker applied to a mature hydroponic crop makes it radiation-hardened, surviving flare season and metabolising real radiation into real growth."),
                 Map.entry("astronima:carbon_composite_plate",
                 "Real carbon-carbon composite: carbon fiber reinforcement in a graphite matrix, the same real material aerospace heat shields and rocket nozzles use. No recipe consumes it yet; kept for the structural reinforcement the Hostile Rock II phase will want."),
                 Map.entry("astronima:troilite_roaster",
@@ -736,7 +742,9 @@ public final class CraftingTree {
                 Map.entry("astronima:rtg_core",
                 "A sealed radioisotope capsule. This mod has no isotope-refining chemistry, so this is salvaged whole rather than made - a rare (3%) find while mining metal_rich_ore, framed as wreck debris fused into the seam on impact."),
                 Map.entry("astronima:geiger_counter",
-                "Right-click to read the real gamma dose rate at your position and your own body's accumulated dose, in sievert - the same real inverse-square and line-of-sight physics the game itself uses to decide what is actually hurting you. Gamma only: nothing in this mod produces a neutron yet."));
+                "Right-click to read the real gamma dose rate at your position and your own body's accumulated dose, in sievert - the same real inverse-square and line-of-sight physics the game itself uses to decide what is actually hurting you. Gamma only: nothing in this mod produces a neutron yet."),
+                Map.entry("astronima:solar_storm_forecaster",
+                "Right-click for real advance notice of the next scheduled flare - a countdown, not the sky's own warning during one. Reads the same real schedule the sky itself renders from, the same real gap NOAA/NASA space-weather forecasts fill for actual mission planning."));
     }
 
     /**
@@ -1081,6 +1089,17 @@ public final class CraftingTree {
                 new Shapeless("astronima:acoustic_foam", 1, Map.of("astronima:polyethylene", 3)),
                 new Shapeless("astronima:sleeping_bag", 1,
                         Map.of("astronima:polyethylene", 2, "astronima:mylar", 1)),
+                // A real sleeping bag plus a real airtight seal for the suction line - an upgrade
+                // path from the plain bedding, not a third unrelated way to get polyethylene into
+                // a bed shape (design/gravity-debt.md §3/§4d).
+                new Shapeless("astronima:lbnp_sleeping_bag", 1,
+                        Map.of("astronima:sleeping_bag", 1, "astronima:gas_seal", 2)),
+                // Frame, resistance mass and a reinforced brace - the tier's own bulk parts, not
+                // its precision ones: this is a mechanical load, not electronics.
+                new Shaped("astronima:exercise_equipment", 1,
+                        List.of("BFB", "P P", "BFB"),
+                        Map.of('B', "astronima:hull_plate", 'F', "astronima:reinforced_frame",
+                                'P', "astronima:metal_billet")),
                 // The regenerative loop's own three machines - distinct hollow-cornered patterns
                 // so the family reads as three different builds next to the petrochemical bench,
                 // and real gas seals rather than raw billet in every one of them: every machine
@@ -1217,6 +1236,12 @@ public final class CraftingTree {
                 // Made by the digester, not a hand recipe - real anaerobic digestion off real crop
                 // waste, no power required (design/anaerobic-digestion.md §1).
                 new Transformation("astronima:fertilizer", "astronima:crop_waste"),
+                // A real reusable instrument, checked against every existing grid in this family -
+                // a genuinely different combination (design/gene-sequencer.md).
+                new Shaped("astronima:gene_sequencer", 1,
+                        List.of("BCB", "PBP", "BCB"),
+                        Map.of('B', "astronima:metal_billet", 'C', "astronima:salvaged_circuit",
+                                'P', "astronima:hull_plate")),
                 // Same three materials as the loop's own trio above, billet and circuit swapped
                 // across the hollow corners so the actual material grid differs from all three
                 // (not just the letters) - the sulfur-chain machine reads as a cousin, not a clone.
@@ -1325,6 +1350,12 @@ public final class CraftingTree {
                         List.of("R", "E", "P"),
                         Map.of('R', "astronima:iron_rod", 'E', "astronima:control_board",
                                 'P', "astronima:hull_plate")),
+                // Real advance notice, not a second dosimeter shape: the same tier's own parts,
+                // arranged distinctly so the two instruments read apart on the crafting grid too.
+                new Shaped("astronima:solar_storm_forecaster", 1,
+                        List.of(" P ", "ICI", " R "),
+                        Map.of('P', "astronima:hull_plate", 'I', "astronima:insulated_hull_plate",
+                                'C', "astronima:control_board", 'R', "astronima:iron_rod")),
                 new Shaped("astronima:improvised_pickaxe", 1,
                         List.of("GGG", " R ", " R "),
                         Map.of('G', "astronima:iron_nickel_grains", 'R', "astronima:iron_rod")),

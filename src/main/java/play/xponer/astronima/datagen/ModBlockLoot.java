@@ -98,6 +98,8 @@ public class ModBlockLoot extends BlockLootSubProvider {
         dropSelf(ModBlocks.POLYMERIZER.get());
         dropSelf(ModBlocks.ACOUSTIC_FOAM.get());
         dropSelf(ModBlocks.SLEEPING_BAG.get());
+        dropSelf(ModBlocks.LBNP_SLEEPING_BAG.get());
+        dropSelf(ModBlocks.EXERCISE_EQUIPMENT.get());
         dropSelf(ModBlocks.WATER_ELECTROLYZER.get());
         dropSelf(ModBlocks.SABATIER_REACTOR.get());
         dropSelf(ModBlocks.BOSCH_REACTOR.get());

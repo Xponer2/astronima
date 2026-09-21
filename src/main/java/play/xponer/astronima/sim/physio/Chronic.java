@@ -38,7 +38,15 @@ public final class Chronic {
          * Damaged marrow. Fewer white cells, and immunity here is a rate, so infections that used
          * to resolve on their own now win the race.
          */
-        MARROW_DAMAGE("Marrow damage", "Your body fights infections more slowly, permanently");
+        MARROW_DAMAGE("Marrow damage", "Your body fights infections more slowly, permanently"),
+        /**
+         * Osteopenia. Real, cumulative skeletal loss from real time spent under insufficient
+         * gravity — a deliberate, named exception to this class's own "move a line, not a bar"
+         * doctrine (design/gravity-debt.md §1): unlike a localized condition, real disuse-driven
+         * bone loss weakens the whole frame, with no single instrument reading to redirect
+         * instead.
+         */
+        OSTEOPENIA("Osteopenia", "Your body can absorb less harm before it gives out");
 
         private final String displayName;
         private final String effect;
@@ -147,16 +155,41 @@ public final class Chronic {
      * whole system decoration.
      */
     public void rest(double seconds) {
+        rest(seconds, java.util.Set.of());
+    }
+
+    /**
+     * As {@link #rest(double)}, but a condition in {@code excluding} is left untouched this step —
+     * the real fix for a bug the single shared "was anything insulted" boolean a naive caller could
+     * otherwise use would cause the moment a second, independent real cause exists
+     * (design/gravity-debt.md §2): a body straining under low gravity this exact tick must not also
+     * be credited real recovery on that same condition, even while lungs and marrow, untouched
+     * this tick, still get to rest normally.
+     */
+    public void rest(double seconds, java.util.Set<Condition> excluding) {
         if (seconds <= 0) {
             return;
         }
         for (Condition condition : Condition.values()) {
-            if (hasScarred(condition)) {
+            if (hasScarred(condition) || excluding.contains(condition)) {
                 continue;
             }
             double now = insultOf(condition) - RECOVERY_PER_SECOND * seconds;
             insult.put(condition, Math.max(0, now));
         }
+    }
+
+    /**
+     * A real, targeted recovery credit against one condition alone — real countermeasure exercise
+     * is something a body actively does, on a schedule, not a passive rate every condition shares
+     * (design/gravity-debt.md §3).
+     */
+    public void restCondition(Condition condition, double seconds) {
+        if (hasScarred(condition) || seconds <= 0) {
+            return;
+        }
+        double now = insultOf(condition) - RECOVERY_PER_SECOND * seconds;
+        insult.put(condition, Math.max(0, now));
     }
 
     /**
@@ -172,6 +205,20 @@ public final class Chronic {
     /** What is left of the immune rate — a multiplier, because immunity is already a rate. */
     public double immunityFactor() {
         return hasScarred(Condition.MARROW_DAMAGE) ? MARROW_IMMUNITY_FACTOR : 1.0;
+    }
+
+    /** How much of real max health a fully osteopenic body ever loses - rule 41's own "never
+     *  zero on purpose" reasoning applies here exactly as it does to {@code RIM_GRAVITY_FLOOR}: a
+     *  body that can absorb no harm at all is unplayable, not merely hard, and this wants a real
+     *  playtest before it is treated as final (design/gravity-debt.md §2). */
+    public static final double MAX_OSTEOPENIA_HEALTH_LOSS_FRACTION = 0.5;
+
+    /** What is left of real max health, continuous with accumulated osteopenia insult rather than
+     *  a binary flip - the one condition here that does not "move a line" (design/gravity-debt.md
+     *  §1), so its own real effect scales smoothly with how far into it a body actually is. */
+    public double maxHealthFactor() {
+        double fraction = insultOf(Condition.OSTEOPENIA) / SCARRING_THRESHOLD;
+        return 1.0 - MAX_OSTEOPENIA_HEALTH_LOSS_FRACTION * Math.clamp(fraction, 0.0, 1.0);
     }
 
     public boolean isHealthy() {

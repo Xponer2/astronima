@@ -206,6 +206,16 @@ public final class ModAttachments {
                     .serialize(Codec.FLOAT.fieldOf("blocks_per_tick"))
                     .build());
 
+    /**
+     * Real game time (ticks) the exercise equipment was last used — a per-player cooldown, since
+     * real countermeasure exercise tires the body, not the machine (design/gravity-debt.md §3);
+     * using a second, different piece of equipment back to back must not bypass it.
+     */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> LAST_EXERCISE_GAME_TIME =
+            ATTACHMENTS.register("last_exercise_game_time", () -> AttachmentType.builder(() -> 0L)
+                    .serialize(Codec.LONG.fieldOf("game_time"))
+                    .build());
+
     /** Fractional seconds banked toward the next whole second of suit wear. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Float>> SUIT_STRESS_CARRY =
             ATTACHMENTS.register("suit_stress_carry", () -> AttachmentType.builder(() -> 0f)

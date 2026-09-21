@@ -26,11 +26,10 @@ import java.util.Locale;
  * right-click reports the real, depletion-aware density at the player's own position, mirroring
  * {@code CoherenceMeterItem}'s exact chat-fallback shape.
  *
- * <p><strong>Simplified, named per rule 8:</strong> no live HUD yet — {@code CoherenceMeterItem}
- * itself treats its own chat report as a real, first-class reading ("a right-click prints the same
- * reading to chat as a fallback that needs no HUD to read"), and the ambient glow
- * ({@code client.render.AstraGlowFx}) already gives a passive, wordless signal; a bar-and-needle
- * panel is real future work, not required for this instrument to be honest and useful today.
+ * <p>The live readout is {@code client.AstraFieldHud} while held — the same real
+ * {@code AstraFieldReadingPayload} the ambient glow ({@code client.render.AstraGlowFx}) already
+ * reads, not a second one — closing the "no live HUD yet" gap this class's own javadoc used to
+ * name. A right-click still prints the same reading to chat as a fallback.
  */
 public class AstraFieldMeterItem extends Item {
 

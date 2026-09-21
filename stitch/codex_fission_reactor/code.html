@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ASTRO_SURVIVAL - Wiki: Fission Reactor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#303030",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary": "#00363a",
+                        "surface-bright": "#393939",
+                        "surface-tint": "#00dbe9",
+                        "outline": "#849495",
+                        "on-surface": "#e5e2e1",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "surface-container": "#202020",
+                        "surface-container-highest": "#353535",
+                        "primary-container": "#00f0ff",
+                        "surface-dim": "#131313",
+                        "error": "#ffb4ab",
+                        "secondary": "#ffcb8d",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "surface": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-low": "#1b1b1c",
+                        "inverse-on-surface": "#303030",
+                        "on-primary-container": "#006970",
+                        "on-primary-fixed-variant": "#004f54",
+                        "primary-fixed-dim": "#00dbe9",
+                        "on-surface-variant": "#b9cacb",
+                        "secondary-container": "#ffa504",
+                        "background": "#131313",
+                        "surface-variant": "#353535",
+                        "outline-variant": "#3b494b",
+                        "on-secondary-container": "#684100",
+                        "tertiary-fixed": "#e4e2e1",
+                        "error-container": "#93000a",
+                        "primary": "#dbfcff",
+                        "secondary-fixed": "#ffddb7",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#f8f5f5",
+                        "primary-fixed": "#7df4ff",
+                        "on-secondary": "#462a00",
+                        "on-error": "#690005",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-container": "#5f5e5e",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "secondary-fixed-dim": "#ffb95c",
+                        "on-primary-fixed": "#002022",
+                        "tertiary-container": "#dbd9d8",
+                        "inverse-primary": "#006970"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "slot-size": "64px",
+                        "pixel-unit": "4px",
+                        "margin": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Mono"],
+                        "body-lg": ["JetBrains Mono"],
+                        "body-md": ["JetBrains Mono"],
+                        "headline-lg": ["Space Mono"],
+                        "mono-data": ["JetBrains Mono"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "mono-data": ["13px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "1px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-image: linear-gradient(to right, #252525 1px, transparent 1px),
+                              linear-gradient(to bottom, #252525 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-color: #131313;
+        }
+        .outset-bevel {
+            border-top: 2px solid #849495;
+            border-left: 2px solid #849495;
+            border-bottom: 2px solid #131313;
+            border-right: 2px solid #131313;
+        }
+        .inset-bevel {
+            border-top: 2px solid #131313;
+            border-left: 2px solid #131313;
+            border-bottom: 2px solid #849495;
+            border-right: 2px solid #849495;
+        }
+        .slot {
+            width: 64px;
+            height: 64px;
+            background-color: #151515;
+            border-top: 2px solid #000;
+            border-left: 2px solid #000;
+            border-bottom: 2px solid #353535;
+            border-right: 2px solid #353535;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slot.active {
+            outline: 2px solid #00f0ff;
+            outline-offset: -2px;
+        }
+        .pixel-corners {
+            clip-path: polygon(
+                4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px),
+                calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px
+            );
+        }
+        .cyber-panel {
+            background-color: #202020;
+            border: 2px solid #353535;
+            position: relative;
+        }
+        .cyber-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+        .cyber-input {
+            background-color: #0e0e0e;
+            color: #00f0ff;
+            border-top: 2px solid #000;
+            border-left: 2px solid #000;
+            border-bottom: 2px solid #353535;
+            border-right: 2px solid #353535;
+            padding: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 h-16 bg-surface border-b-4 border-surface-container-highest flex justify-between items-center w-full px-6 ml-60 max-w-[calc(100%-15rem)] fixed z-50">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-lg text-headline-lg text-primary-container">ASTRO_SURVIVAL</h1>
+<nav class="hidden md:flex gap-4">
+<a class="font-label-caps text-label-caps text-primary-container border-b-2 border-primary-container py-4" href="#">Wiki</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-4" href="#">Recipes</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-4" href="#">Map</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary py-4" href="#">Status</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container hover:text-primary cursor-pointer active:opacity-80" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="material-symbols-outlined text-primary-container hover:text-primary cursor-pointer active:opacity-80" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="w-60 h-screen border-r-4 border-surface-container-highest bg-surface-container fixed left-0 top-0 h-full flex flex-col z-40">
+<div class="p-6 border-b-2 border-surface-container-highest inset-bevel">
+<h2 class="font-headline-md text-headline-md text-primary-container uppercase tracking-widest">SPACE_CODEX</h2>
+<p class="font-mono-data text-mono-data text-outline mt-1">V0.4.2-ALPHA</p>
+</div>
+<nav class="flex-1 mt-4">
+<a class="flex items-center gap-4 flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high p-4 active:translate-x-0.5 active:translate-y-0.5 hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-body-md text-body-md">Energy</span>
+</a>
+<a class="flex items-center gap-4 flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high p-4 active:translate-x-0.5 active:translate-y-0.5 hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-body-md text-body-md">Life Support</span>
+</a>
+<a class="flex items-center gap-4 flex items-center gap-4 bg-surface-container-highest text-primary-container border-2 border-primary-container shadow-[inset_2px_2px_0px_#00f0ff] p-4 active:translate-x-0.5 active:translate-y-0.5 hover:text-primary-fixed" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Mechanics</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="ml-60 pt-24 px-8 pb-20 flex-1 max-w-[1200px]">
+<!-- Header -->
+<div class="flex items-center gap-6 mb-8 border-b-2 border-surface-container-highest pb-4">
+<div class="w-16 h-16 bg-surface-container-highest border-2 border-primary-container flex items-center justify-center p-2 inset-bevel shadow-[inset_2px_2px_0px_rgba(0,0,0,0.5)]">
+<img alt="Fission Reactor Icon" class="w-full h-full object-contain" data-alt="A blocky, highly detailed pixel-art style icon of a futuristic fission reactor core glowing with a toxic green/cyan light, set against a dark grey metallic background. The style is rugged sci-fi pixel art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOqjmhdskBT-vgnWfPtx1lMTfS-lAKW_Cv0iCcW-Q0rGzsivNzr4wwjYI7700k7fT4teRpRP9rEBUnOjM5V43LFCOeVCY6_t5BEzN55dN544sQiX2TGG2finPbxjJM49i3HoZ52wQ-popmnILK1QDDpuN7iBwaANKrk16Qv7zsoExoX4im4eFbUBSRlR8grgOkb2OTPnkXMbG3iptMJTGS6jAG3rxnk_P0P3k5VS8iHbWJNoy7ufmDlw"/>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary-container uppercase">FISSION REACTOR</h2>
+<p class="font-mono-data text-mono-data text-outline">ID: BLOCK_REACT_01 // TIER 3 STRUCTURE</p>
+</div>
+</div>
+<!-- Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Left Panel: Tech Specs -->
+<div class="cyber-panel p-6 flex flex-col gap-6">
+<h3 class="font-label-caps text-label-caps text-on-surface border-b-2 border-surface-container-highest pb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1; font-size: 16px;">query_stats</span>
+                    TECHNICAL SPECIFICATIONS
+                </h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center bg-surface-container-low p-2 border-l-2 border-primary-container">
+<span class="font-mono-data text-mono-data text-on-surface-variant">POWER_OUTPUT</span>
+<span class="font-body-md text-body-md text-primary-container">500kW</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container-low p-2 border-l-2 border-secondary">
+<span class="font-mono-data text-mono-data text-on-surface-variant">FUEL_TYPE</span>
+<span class="font-body-md text-body-md text-secondary">Uranium Rods</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container-low p-2 border-l-2 border-error">
+<span class="font-mono-data text-mono-data text-on-surface-variant">CRITICAL_TEMP</span>
+<span class="font-body-md text-body-md text-error">2000°C</span>
+</div>
+</div>
+<div class="mt-4 border-2 border-surface-container-highest p-4 bg-surface-container-lowest">
+<h4 class="font-mono-data text-mono-data text-outline mb-2">OPERATIONAL_STATUS</h4>
+<div class="w-full h-4 bg-surface-container-highest border border-surface-container-low relative overflow-hidden flex gap-[1px]">
+<!-- Chunked progress bar -->
+<div class="h-full bg-primary-container w-[10%] border-r border-[#131313]"></div>
+<div class="h-full bg-primary-container w-[10%] border-r border-[#131313]"></div>
+<div class="h-full bg-primary-container w-[10%] border-r border-[#131313]"></div>
+<div class="h-full bg-primary-container w-[10%] border-r border-[#131313]"></div>
+<div class="h-full bg-primary-container w-[10%] border-r border-[#131313]"></div>
+<div class="h-full bg-primary-container w-[10%] border-r border-[#131313]"></div>
+<div class="h-full bg-primary-container w-[10%] border-r border-[#131313]"></div>
+</div>
+<p class="font-mono-data text-mono-data text-primary-container text-right mt-1">70% EFFICIENCY</p>
+</div>
+</div>
+<!-- Right Panel: Crafting -->
+<div class="cyber-panel p-6 flex flex-col items-center">
+<h3 class="font-label-caps text-label-caps text-on-surface w-full border-b-2 border-surface-container-highest pb-2 flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1; font-size: 16px;">construction</span>
+                    FABRICATION MATRIX
+                </h3>
+<div class="flex gap-8 items-center justify-center bg-surface-container-low p-6 border-2 border-surface-container-highest inset-bevel w-full">
+<!-- 3x3 Grid -->
+<div class="grid grid-cols-3 gap-1 p-2 bg-[#1a1a1a] border-2 border-surface-container-highest shadow-[inset_4px_4px_10px_rgba(0,0,0,0.8)]">
+<div class="slot"><img alt="Titanium Plate" class="w-10 h-10 object-contain" data-alt="A blocky, rugged sci-fi pixel art icon of reinforced titanium plating. Grey and metallic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCI6N8OYQfMJTWzwOlbnZbbwhPfDAJyAj0z2FhtcdjEiGGl8l4gBXmbyfsAY_2qeUvvDYjTRxKO3T2PBhAp6mB5jcTLbHnu60G9rIuasO4MuK0Q2khQMl0_XIWvMzSB2wTf0NwkgSfVk6g372iR7Pv5zRryu5cEdOWqER_HxDx1L76oTSShsQoFTfofMNsaolfjWuOXUPEqXPzRHUqtZwVIWaPyzE7YiZEW79YOG3S8MGme_hokhTRKA"/></div>
+<div class="slot"><img alt="Control Circuit" class="w-10 h-10 object-contain" data-alt="A blocky, rugged sci-fi pixel art icon of a control circuit board with green glowing nodes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6OplMuFJaMoffiEhgaA-c18mNzL-lQJvGF0uALcSfgRE7slCyirxbfEZOovmaRhqqdx6mseYPJwd4dLMzQwZKtzlW_51sD-KVLHZZtjpr4SYxSiYTp8MMm4YDthWpvBdXdLqx4JzhTvQJs1StOnIno0FIxrNGYy1k1oIpayRuc8suL1li3Vrm1ax2GhVVp5-nRmc_H-f-o896dHvt9t_zFAoatc61Sbb5ZVPsGcpMZi5PKzQKDppnGg"/></div>
+<div class="slot"><img alt="Titanium Plate" class="w-10 h-10 object-contain" data-alt="A blocky, rugged sci-fi pixel art icon of reinforced titanium plating. Grey and metallic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4BJxjtpOeu5DBR4efttzen4VTvjCBlOjafVz5E4ufBuTMMupdYfh7onOwAas4c5dlCuy0N7y87TZINsrOJKxnH8EqspuJCLTppo108KM-lSOKbo2a_OKQI-O-oFN34u_uZyLMvlz-AQqjYPztkB1LLg9Xfu9KoiYo94HYdvcsngh5pyVwQO4FMtFNDO07Y4A4HZJFQZ9xjt9LPrnGBEA0HCaTmoN3fpL_6zrrzbZ2qYqYUMzUupSy6g"/></div>
+<div class="slot"><img alt="Cooling Pipe" class="w-10 h-10 object-contain" data-alt="A blocky, rugged sci-fi pixel art icon of a heavy duty cooling pipe, metallic with blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_1zxqFTzIezsF9HlVjoAdUbFHkM7WMBookg_cVD-6TFLJFUC4MDOyTIEp-Wu6omLzW_jdlNY-dAm0mRCXewAm7zZhIWSlJKjiP4eVvA9zpKHkeDHRnisKEARYI89lOxdeq4nQp7vACOgoUPaH3efnX9co-cMG2eAgHADtOX6Vv_8GxR1hssXxvU5RocCwuvFCnkZAeCgFlgymJ2x2kXVJV60I9V4CrdoVhMSqnrEZfXa-9cUPtu50NQ"/></div>
+<div class="slot"><img alt="Lead Block" class="w-10 h-10 object-contain" data-alt="A blocky, rugged sci-fi pixel art icon of a dense lead shielding block, dark grey and heavy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMV0rCKzhSLDivQcWXkFrCFfTcEBWi1rzRdmQuH3VUD1knMAd1Fyu-ufwv1lPmm9YWhPESf4zxNelC3m-9XaZ7xWMTBVP86zWQ1yFnRRWoLH4gPD21jBG4jR1jCKj7cjMGf0uHxjj3AOogxMI41tnfw7JbWmEag07rJCeoStdSBrxqUtUMrD_j5NBEF8A7z2hPwYYPrcWzYJWDjaCLI2ymkw1r8RvG00CseE1N3pMRZBiO7q948TNUEA"/></div>
+<div class="slot"><img alt="Cooling Pipe" class="w-10 h-10 object-contain" data-alt="A blocky, rugged sci-fi pixel art icon of a heavy duty cooling pipe, metallic with blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASjpeCUCDdK7a7IwiRSCmu8JgT1NYcuqJ2-Jf5JdKLitI6ucZ-cLv96uO_NlMjRsRo9AM21UcHjF9ocRu2LIgtl62mcNymqexyozvRBwkl5PL07NAHMiEBOPQj_O3mvg-_oQFXYw2e3R3WLCBsjqFuyh4-7yDDSSAK0PUTeGqmOWHL9EJIqMZp4zQurkCHARU-bFvMjxxtEev9w5gGKAzPWNORYJ-HoinHHrRV_AHAH3vjXBXO6wWwbQ"/></div>
+<div class="slot"><img alt="High Density Wiring" class="w-10 h-10 object-contain" data-alt="A blocky, rugged sci-fi pixel art icon of high density wiring, copper and black." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPFkb3X0w9Z7F0Kg6z51bo_DufcUKP5AOFZJohHk424ClK_jhAt_U2Wzg088rObk52Y-vM2nMbBPGGpFx9SgVJYsnSrrSMCVKcP6HYJdG9JF9ZsE4P-TYgLT3sdPhD-dkkBF4oLbj0Q3bg4cI5dPGSn1TjueEPn4uldt4uPYqSmwzW0rjpVmL5xsamVHTE7BeQ6krQFzxqp-SxmB2kFWPan3Xlg8kAlEejcVNk2vRe0oxV-n9yvDWV6Q"/></div>
+<div class="slot"><img alt="Casing" class="w-10 h-10 object-contain" data-alt="A blocky, rugged sci-fi pixel art icon of a fusion casing, dark grey with structural ribs." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwBSSDBRBJ-ZJJgg46jH3KMTOBKM5MyQg7M-8J5b4arnJ5FL9wjyBVbu9n9B1RYqm0aPcaDJzJIOChr5Vp1JsUCwEHURYLp81cueTrXUz0KmyGByMDgSeSEU4jJAh2vQGAMNCoYSfi85GqN5eqLdejBr_d_pEnTadynDOuczTdMKh9z90x_C8vM_rZEYiC4PRjQ4X5Ih02pTHsHYKG_KnLEXU7iuW7ZKm0brTNcjP9R7fbN0_6jLU2eg"/></div>
+<div class="slot"><img alt="High Density Wiring" class="w-10 h-10 object-contain" data-alt="A blocky, rugged sci-fi pixel art icon of high density wiring, copper and black." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdOoWnkZFde0kP1YtVIWI0oY0w5GYn97Hu9h9ThAKHzatJJpxyAYtVoHsF5mayBwC4Ly7xmowVm4Syi8zZmUHcdHy06Frx-6te07rEdvap7pswHaV2Z2kkVQGIiFntPcqFFkirKa8KjU6Auf0EVy-Jqkk6AjYnO3JJRj1Qr4gTCgDWSscRvFp7XrOFlIPuKgCcVIiJW8RDlnAlP0gstuMwuAWqJvw-UBoc2ujkz0kO3zNV-l1WM-A68A"/></div>
+</div>
+<span class="material-symbols-outlined text-outline text-3xl">arrow_right_alt</span>
+<!-- Result -->
+<div class="slot active relative">
+<div class="absolute -top-2 -right-2 bg-surface-container-highest border border-primary-container px-1 font-mono-data text-[10px] text-primary-container">x1</div>
+<img alt="Fission Reactor" class="w-12 h-12 object-contain" data-alt="A blocky, highly detailed pixel-art style icon of a futuristic fission reactor core glowing with a toxic green/cyan light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPuZAsYZq2FYhcOxFT36kmzMhJ29uehj3y1VQdHH_Sc2aVZ4WZaYMdmfCm2TP7IPWKXZquu8hYcfDNw3uM9fJb62s3T5IxDSQM_ySXzBXe4aN5P-IzEp19zb-KATjuQ4BPzfxEdlFY7Uuwegn-8vRBO5R6t09wyngH-0t2GE5Lz9l_pDpdzaNAjmru_M5IFJbM6ujBXl0WEwoWs2h73-EAh2m3HkZ-JKZpmlqmFJAp3ZRK1S9z3sokQw"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom: Description -->
+<div class="mt-8 bg-surface-container-high border-2 border-surface-container-highest p-6 outset-bevel">
+<h3 class="font-label-caps text-label-caps text-primary-container mb-2">SYSTEM_OVERVIEW</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed font-mono-data">
+<span class="text-primary-container">&gt;</span> Generates immense electrical power through controlled nuclear fission. <br/>
+<span class="text-error">&gt; WARNING:</span> Requires constant active cooling loop to prevent critical meltdown at 2000°C. Output scales with fuel rod density and coolant pressure.
+            </p>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 right-0 w-[calc(100%-15rem)] h-8 bg-surface-container-lowest border-t-2 border-surface-container-highest flex justify-between items-center px-4 z-50">
+<span class="font-mono-data text-mono-data text-outline">COORD: X-128 Y-64 Z+2048 | SECTOR_04</span>
+<div class="flex gap-4">
+<a class="font-mono-data text-mono-data text-outline hover:text-primary-container cursor-pointer" href="#">Version Log</a>
+<a class="font-mono-data text-mono-data text-outline hover:text-primary-container cursor-pointer" href="#">Bug Report</a>
+<a class="font-mono-data text-mono-data text-outline hover:text-primary-container cursor-pointer" href="#">API</a>
+</div>
+</footer>
+</body></html>

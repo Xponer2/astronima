@@ -128,6 +128,12 @@ public final class ModItems {
     public static final DeferredItem<?> SLEEPING_BAG =
             ITEMS.registerSimpleBlockItem(ModBlocks.SLEEPING_BAG);
 
+    public static final DeferredItem<?> LBNP_SLEEPING_BAG =
+            ITEMS.registerSimpleBlockItem(ModBlocks.LBNP_SLEEPING_BAG);
+
+    public static final DeferredItem<?> EXERCISE_EQUIPMENT =
+            ITEMS.registerSimpleBlockItem(ModBlocks.EXERCISE_EQUIPMENT);
+
     public static final DeferredItem<?> WATER_ELECTROLYZER =
             ITEMS.registerSimpleBlockItem(ModBlocks.WATER_ELECTROLYZER);
 
@@ -208,6 +214,12 @@ public final class ModItems {
      *  Bioregeneration & Genetics" itself, the same phase that built the hydroponic system this
      *  should eventually feed (design/anaerobic-digestion.md §1). */
     public static final DeferredItem<Item> FERTILIZER = ITEMS.registerSimpleItem("fertilizer");
+
+    /** A real, reusable instrument - a real mold scraping run through real PCR and read against a
+     *  real gel, verified marker applied to a mature crop (design/gene-sequencer.md §3c). */
+    public static final DeferredItem<play.xponer.astronima.item.GeneSequencerItem> GENE_SEQUENCER =
+            ITEMS.registerItem("gene_sequencer",
+                    play.xponer.astronima.item.GeneSequencerItem::new, p -> p.stacksTo(1));
 
     public static final DeferredItem<?> TROILITE_ROASTER =
             ITEMS.registerSimpleBlockItem(ModBlocks.TROILITE_ROASTER);
@@ -760,6 +772,12 @@ public final class ModItems {
     public static final DeferredItem<play.xponer.astronima.item.GeigerCounterItem> GEIGER_COUNTER =
             ITEMS.registerItem("geiger_counter",
                     play.xponer.astronima.item.GeigerCounterItem::new, p -> p.stacksTo(1));
+
+    /** A held instrument reading real advance notice of the next scheduled flare
+     * (design/hostile-rock-2.md §1) — mirrors {@code GeigerCounterItem} exactly. */
+    public static final DeferredItem<play.xponer.astronima.item.SolarStormForecasterItem> SOLAR_STORM_FORECASTER =
+            ITEMS.registerItem("solar_storm_forecaster",
+                    play.xponer.astronima.item.SolarStormForecasterItem::new, p -> p.stacksTo(1));
 
     public static final DeferredItem<?> HALITE_ORE =
             ITEMS.registerSimpleBlockItem(ModBlocks.HALITE_ORE);

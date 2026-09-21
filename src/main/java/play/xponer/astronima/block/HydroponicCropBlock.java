@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -24,6 +25,7 @@ import play.xponer.astronima.registry.ModItems;
 import play.xponer.astronima.sim.Gas;
 import play.xponer.astronima.sim.RoomState;
 import play.xponer.astronima.sim.chem.HydroponicGrowth;
+import play.xponer.astronima.sim.sky.SkyEventOverride;
 
 /**
  * A real hydroponic crop — red romaine lettuce, the same cultivar NASA's own Veg-01/03/05 ISS
@@ -42,12 +44,22 @@ import play.xponer.astronima.sim.chem.HydroponicGrowth;
 public class HydroponicCropBlock extends Block {
     public static final MapCodec<HydroponicCropBlock> CODEC = simpleCodec(HydroponicCropBlock::new);
 
+    /** Set once by a verified {@code gene_sequencer}, and never reset by harvest — a real genetic
+     *  trait, not a per-plant state (design/gene-sequencer.md §3e). */
+    public static final BooleanProperty RADIATION_HARDENED = BooleanProperty.create("radiation_hardened");
+
+    /** Must match {@code AtmosphereEvents.FLARE_SEED}/{@code AsteroidSkyRenderer.FLARE_SEED}
+     *  exactly — one real flare schedule read from several places (design/gene-sequencer.md §2). */
+    private static final long FLARE_SEED = 20260810L;
+
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 10, 14);
     private static final float GROWTH_CHANCE = 0.3f;
 
     public HydroponicCropBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(BlockStateProperties.AGE_3, 0));
+        registerDefaultState(stateDefinition.any()
+                .setValue(BlockStateProperties.AGE_3, 0)
+                .setValue(RADIATION_HARDENED, false));
     }
 
     @Override
@@ -57,7 +69,7 @@ public class HydroponicCropBlock extends Block {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.AGE_3);
+        builder.add(BlockStateProperties.AGE_3, RADIATION_HARDENED);
     }
 
     @Override
@@ -76,7 +88,12 @@ public class HydroponicCropBlock extends Block {
     }
 
     /** One real growth attempt: all three real conditions favourable, a growth roll hits, and the
-     *  room actually has the CO2 this stage needs — spent for real O2 released, 1:1. */
+     *  room actually has the CO2 this stage needs — spent for real O2 released, 1:1.
+     *
+     * <p>A real flare (design/gene-sequencer.md §2) holds an unhardened crop for its own real
+     * duration, no die-back — the same "held, not punished" ethos every other missing condition
+     * here already gets. A radiation-hardened crop is not merely unaffected: real radiosynthesis
+     * means it metabolises the same flare into a real growth-chance bonus. */
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int age = state.getValue(BlockStateProperties.AGE_3);
@@ -90,7 +107,14 @@ public class HydroponicCropBlock extends Block {
         if (!HydroponicGrowth.favorable(sunlight, roomCo2, roomWater)) {
             return; // held, no loss - a benefit system, not a hazard
         }
-        if (random.nextFloat() >= GROWTH_CHANCE) {
+        boolean hardened = state.getValue(RADIATION_HARDENED);
+        double flareIntensity = SkyEventOverride.resolveFlareIntensity(level.getGameTime(), FLARE_SEED);
+        boolean flaring = HydroponicGrowth.flareThreatens(flareIntensity);
+        if (flaring && !hardened) {
+            return; // held, no loss - the same real threat this design introduces and gates on
+        }
+        float chance = GROWTH_CHANCE + (flaring ? HydroponicGrowth.RADIOSYNTHESIS_BONUS_CHANCE : 0f);
+        if (random.nextFloat() >= chance) {
             return;
         }
         room.removeGas(Gas.CARBON_DIOXIDE, HydroponicGrowth.CO2_PER_GROWTH_MOL);

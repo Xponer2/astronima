@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARCANE CODEX - Essentia Distillation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#d6a9ff",
+                      "primary-fixed-dim": "#3cddc7",
+                      "on-error-container": "#ffdad6",
+                      "secondary": "#ddb7ff",
+                      "on-tertiary": "#3f2e00",
+                      "on-surface-variant": "#bacac5",
+                      "on-primary": "#003731",
+                      "background": "#131313",
+                      "surface-container-low": "#1c1b1b",
+                      "secondary-fixed": "#f0dbff",
+                      "outline-variant": "#3c4a46",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "tertiary": "#ffd574",
+                      "error": "#ffb4ab",
+                      "on-primary-fixed": "#00201c",
+                      "surface-bright": "#393939",
+                      "surface-container-high": "#2a2a2a",
+                      "surface-container": "#201f1f",
+                      "on-background": "#e5e2e1",
+                      "arcane-purple": "#A855F7",
+                      "surface-dim": "#131313",
+                      "on-surface": "#e5e2e1",
+                      "secondary-container": "#6f00be",
+                      "parchment": "#D4C4A8",
+                      "primary-container": "#2dd4bf",
+                      "primary": "#57f1db",
+                      "on-secondary": "#490080",
+                      "outline": "#859490",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-tertiary-fixed": "#251a00",
+                      "void-black": "#0E0E0E",
+                      "error-container": "#93000a",
+                      "on-primary-fixed-variant": "#005047",
+                      "tertiary-fixed": "#ffdf9a",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "ancient-gold": "#EAB308",
+                      "inverse-primary": "#006b5f",
+                      "primary-fixed": "#62fae3",
+                      "on-secondary-fixed": "#2c0051",
+                      "surface-tint": "#3cddc7",
+                      "surface-container-highest": "#353534",
+                      "ethereal-teal": "#2DD4BF",
+                      "surface-variant": "#353534",
+                      "on-tertiary-container": "#624900",
+                      "on-tertiary-fixed-variant": "#5a4300",
+                      "surface": "#131313",
+                      "inverse-on-surface": "#313030",
+                      "inverse-surface": "#e5e2e1",
+                      "tertiary-fixed-dim": "#f7be1d",
+                      "tertiary-container": "#edb60f",
+                      "on-primary-container": "#00574d",
+                      "wood-brown": "#3D2B1F",
+                      "on-error": "#690005"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "frame-width": "12px",
+                      "unit": "4px",
+                      "rune-grid": "32px",
+                      "gutter": "16px",
+                      "margin": "24px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Epilogue"
+                      ],
+                      "data-mono": [
+                              "Space Mono"
+                      ],
+                      "headline-lg-mobile": [
+                              "Epilogue"
+                      ],
+                      "headline-lg": [
+                              "Epilogue"
+                      ],
+                      "lore-body": [
+                              "Epilogue"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "30px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "lore-body": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .wood-frame {
+            border: 12px solid #3D2B1F;
+            border-image: url('placeholder') 30 round; /* Fallback wood texture if needed, using color for now due to constraints */
+            background-color: #131313;
+            position: relative;
+        }
+        .wood-frame::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border: 2px solid #EAB308;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        .runic-bg {
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.1) 0%, transparent 60%),
+                linear-gradient(rgba(45, 212, 191, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(45, 212, 191, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px, 32px 32px;
+        }
+        .glow-border-teal {
+            box-shadow: inset 0 0 10px rgba(87, 241, 219, 0.2);
+            border: 1px solid rgba(87, 241, 219, 0.5);
+        }
+        .glow-border-purple {
+            box-shadow: inset 0 0 10px rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.5);
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-lore-body h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-full w-64 border-r-frame-width border-wood-brown bg-surface-container-lowest dark:bg-void-black border-r border-outline-variant bg-opacity-90 py-gutter px-unit z-20">
+<div class="mb-8 px-2">
+<h1 class="font-headline-md text-headline-md text-ancient-gold">Technomancy</h1>
+<p class="font-data-mono text-data-mono text-on-surface-variant text-xs mt-1">V0.9-BETA</p>
+</div>
+<ul class="flex-1 space-y-2">
+<li>
+<a class="flex items-center gap-2 bg-secondary-container text-on-secondary-container rounded-lg p-3 border border-arcane-purple hover:bg-surface-container-highest transition-all translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+<span class="font-label-caps text-label-caps">Essentia Distillation</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 text-on-surface-variant p-3 hover:text-on-surface hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="auto_fix_high">auto_fix_high</span>
+<span class="font-label-caps text-label-caps">Void Rituals</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 text-on-surface-variant p-3 hover:text-on-surface hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+<span class="font-label-caps text-label-caps">Runic Engineering</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 space-y-4">
+<button class="w-full bg-void-black border-2 border-arcane-purple/50 text-arcane-purple font-label-caps text-label-caps py-2 px-4 rounded hover:bg-arcane-purple/10 hover:border-arcane-purple transition-all glow-border-purple">
+                Initiate Resonance
+            </button>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-2 text-on-surface-variant p-2 hover:text-on-surface transition-all text-sm" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 text-on-surface-variant p-2 hover:text-on-surface transition-all text-sm" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="logout">logout</span>
+<span>Log Out</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative h-full overflow-hidden runic-bg">
+<!-- TopAppBar (Mobile & Global Header) -->
+<header class="bg-background dark:bg-void-black docked full-width top border-frame-width border-wood-brown border-b-4 border-ancient-gold shadow-[0_0_10px_rgba(87,241,219,0.3)] flex justify-between items-center px-margin py-unit w-full z-10 md:hidden">
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-ancient-gold tracking-widest font-bold">ARCANE CODEX</div>
+<div class="flex gap-4 text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined hover:text-ethereal-teal cursor-pointer transition-colors scale-95 duration-200" data-icon="hub">hub</span>
+<span class="material-symbols-outlined hover:text-ethereal-teal cursor-pointer transition-colors scale-95 duration-200" data-icon="auto_awesome">auto_awesome</span>
+<span class="material-symbols-outlined hover:text-ethereal-teal cursor-pointer transition-colors scale-95 duration-200" data-icon="nights_stay">nights_stay</span>
+</div>
+</header>
+<header class="hidden md:flex bg-background dark:bg-void-black docked full-width top border-b-4 border-ancient-gold shadow-[0_0_10px_rgba(87,241,219,0.3)] justify-between items-center px-margin py-unit w-full z-10">
+<div class="font-headline-lg text-headline-lg text-ancient-gold tracking-widest font-bold">ARCANE CODEX</div>
+<div class="flex gap-4 text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined hover:text-ethereal-teal cursor-pointer transition-colors scale-95 duration-200" data-icon="hub">hub</span>
+<span class="material-symbols-outlined hover:text-ethereal-teal cursor-pointer transition-colors scale-95 duration-200" data-icon="auto_awesome">auto_awesome</span>
+<span class="material-symbols-outlined hover:text-ethereal-teal cursor-pointer transition-colors scale-95 duration-200" data-icon="nights_stay">nights_stay</span>
+</div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 z-0 pb-24">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 h-full">
+<!-- Left Panel: Wireframe -->
+<section class="wood-frame p-6 flex flex-col h-full bg-surface-container-lowest/80 backdrop-blur-sm relative">
+<div class="absolute inset-0 bg-[url('placeholder')] opacity-10 bg-cover bg-center mix-blend-overlay" data-alt="A dark, textured void space background resembling deep cosmos nebula with faint, glowing geometric grid lines and subtle arcane symbols fading into the darkness. Minimalist, industrial-magic hybrid style."></div>
+<h2 class="font-headline-md text-headline-md text-primary mb-4 border-b border-primary/30 pb-2 z-10 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="schema">schema</span>
+                        Essentia Distiller Schematic
+                    </h2>
+<div class="flex-1 border border-outline-variant/50 relative overflow-hidden flex items-center justify-center bg-void-black/50 z-10">
+<!-- Simulated wireframe visual -->
+<div class="w-full h-full relative p-4 flex items-center justify-center">
+<div class="w-64 h-80 border-2 border-primary-fixed-dim/50 rounded-lg relative glow-border-teal">
+<div class="absolute top-4 left-1/2 -translate-x-1/2 w-16 h-16 border-2 border-secondary/50 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary animate-pulse" data-icon="water_drop">water_drop</span>
+</div>
+<div class="absolute top-20 left-1/2 -translate-x-1/2 w-1 h-32 bg-primary-fixed-dim/30"></div>
+<div class="absolute bottom-12 left-8 w-20 h-20 border border-ancient-gold/40 rotate-45 flex items-center justify-center">
+<span class="material-symbols-outlined text-ancient-gold" data-icon="hexagon">hexagon</span>
+</div>
+<div class="absolute bottom-12 right-8 w-20 h-20 border border-arcane-purple/40 rotate-45 flex items-center justify-center">
+<span class="material-symbols-outlined text-arcane-purple" data-icon="change_history">change_history</span>
+</div>
+<!-- Connecting lines -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<path d="M 128 140 L 64 240 M 128 140 L 192 240" fill="none" opacity="0.5" stroke="#3cddc7" stroke-dasharray="4 2" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Data & Crafting -->
+<div class="flex flex-col gap-8 h-full">
+<!-- Technical Data -->
+<section class="wood-frame p-6 bg-surface-container-lowest/80 backdrop-blur-sm z-10">
+<h2 class="font-headline-md text-headline-md text-secondary mb-4 border-b border-secondary/30 pb-2 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+                            Distillation Metrics
+                        </h2>
+<div class="grid grid-cols-2 gap-4 font-data-mono text-data-mono">
+<div class="bg-surface-container p-3 border l border-outline-variant glow-border-teal">
+<span class="text-on-surface-variant text-xs block mb-1">Vis Consumption</span>
+<span class="text-primary text-lg">45.2 <span class="text-xs">v/s</span></span>
+</div>
+<div class="bg-surface-container p-3 border border-outline-variant glow-border-purple">
+<span class="text-on-surface-variant text-xs block mb-1">Output Purity</span>
+<span class="text-secondary text-lg">98.7%</span>
+</div>
+<div class="bg-surface-container p-3 border border-outline-variant col-span-2">
+<span class="text-on-surface-variant text-xs block mb-1">Warp Potential</span>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-2 bg-void-black border border-error-container">
+<div class="h-full bg-error w-1/4"></div>
+</div>
+<span class="text-error">Low (2.4)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Crafting Grid & Formula -->
+<section class="wood-frame p-6 bg-surface-container-lowest/80 backdrop-blur-sm flex-1 flex flex-col z-10">
+<h2 class="font-headline-md text-headline-md text-ancient-gold mb-4 border-b border-ancient-gold/30 pb-2 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="construction">construction</span>
+                            Assembly Matrix
+                        </h2>
+<div class="flex gap-6 items-center mb-6">
+<!-- 3x3 Grid -->
+<div class="grid grid-cols-3 gap-1 bg-void-black p-2 border-2 border-outline-variant w-max">
+<div class="w-12 h-12 bg-surface-container-high border border-outline/50 flex items-center justify-center hover:bg-surface-bright transition-colors cursor-crosshair">
+<span class="material-symbols-outlined text-ancient-gold text-opacity-50" data-icon="diamond">diamond</span>
+</div>
+<div class="w-12 h-12 bg-surface-container-high border border-outline/50 flex items-center justify-center hover:bg-surface-bright transition-colors cursor-crosshair">
+<span class="material-symbols-outlined text-secondary" data-icon="square">square</span>
+</div>
+<div class="w-12 h-12 bg-surface-container-high border border-outline/50 flex items-center justify-center hover:bg-surface-bright transition-colors cursor-crosshair">
+<span class="material-symbols-outlined text-ancient-gold text-opacity-50" data-icon="diamond">diamond</span>
+</div>
+<div class="w-12 h-12 bg-surface-container-high border border-outline/50 flex items-center justify-center hover:bg-surface-bright transition-colors cursor-crosshair">
+<span class="material-symbols-outlined text-primary" data-icon="pentagon">pentagon</span>
+</div>
+<div class="w-12 h-12 bg-surface-container-high border border-primary/50 flex items-center justify-center hover:bg-surface-bright transition-colors cursor-crosshair glow-border-teal">
+<span class="material-symbols-outlined text-primary animate-pulse" data-icon="cruelty_free">cruelty_free</span>
+</div>
+<div class="w-12 h-12 bg-surface-container-high border border-outline/50 flex items-center justify-center hover:bg-surface-bright transition-colors cursor-crosshair">
+<span class="material-symbols-outlined text-primary" data-icon="pentagon">pentagon</span>
+</div>
+<div class="w-12 h-12 bg-surface-container-high border border-outline/50 flex items-center justify-center hover:bg-surface-bright transition-colors cursor-crosshair"></div>
+<div class="w-12 h-12 bg-surface-container-high border border-outline/50 flex items-center justify-center hover:bg-surface-bright transition-colors cursor-crosshair">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="horizontal_rule">horizontal_rule</span>
+</div>
+<div class="w-12 h-12 bg-surface-container-high border border-outline/50 flex items-center justify-center hover:bg-surface-bright transition-colors cursor-crosshair"></div>
+</div>
+<span class="material-symbols-outlined text-4xl text-outline-variant" data-icon="arrow_right_alt">arrow_right_alt</span>
+<!-- Output -->
+<div class="w-16 h-16 bg-surface-container-high border-2 border-primary-fixed-dim flex items-center justify-center glow-border-teal">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="precision_manufacturing">precision_manufacturing</span>
+</div>
+</div>
+<!-- Formula Block -->
+<div class="mt-auto bg-parchment/10 border-l-4 border-ancient-gold p-4">
+<h3 class="font-label-caps text-label-caps text-ancient-gold mb-2">Essentia Breakdown Formula</h3>
+<div class="font-data-mono text-data-mono text-sm text-on-surface-variant flex items-center gap-2">
+<span class="text-primary">E<sub>distilled</sub></span> = 
+                                <span>∫ (C<sub>raw</sub> * Ψ<sub>purity</sub>) / Δt</span>
+<span class="text-arcane-purple ml-4 text-xs italic opacity-75">where Ψ &gt; 0.85</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="fixed bottom-0 w-full bg-surface-container-low dark:bg-surface-dim border-t-4 border-wood-brown border-t border-primary-container/30 bg-background/80 backdrop-blur-sm flex justify-around items-center px-margin py-2 z-50">
+<div class="font-data-mono text-data-mono text-on-surface-variant text-xs">
+                SURVIVAL PROTOCOL: ACTIVE
+             </div>
+<div class="flex gap-8 font-data-mono text-data-mono text-xs text-primary">
+<span class="hover:text-primary transition-opacity cursor-default">Stability: 98.4%</span>
+<span class="hover:text-primary transition-opacity cursor-default">Warp: 0.002</span>
+<span class="hover:text-primary transition-opacity cursor-default">X: 1042 Y: -84</span>
+</div>
+</footer>
+</main>
+</body></html>

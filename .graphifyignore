@@ -1,0 +1,34 @@
+# graphify does NOT merge .graphifyignore with .gitignore - whichever file is present is
+# used exclusively (see graphify/detect.py). So this file starts with everything from
+# .gitignore (the Minecraft dev sandbox, Gradle/IDE dirs) and adds graphify-specific scope
+# on top. If .gitignore changes, mirror the change here too.
+
+# --- from .gitignore ---
+.gradle/
+build/
+repo/
+.idea/
+*.iml
+.vscode/
+eclipse/
+bin/
+run/
+run-data/
+runs/
+Thumbs.db
+.DS_Store
+
+# --- graphify-specific: keeps the knowledge graph to hand-authored source, not
+# generated mirrors or binary assets. See tools/graphify-update.ps1 / graphify-watch.ps1. ---
+
+# NeoForge datagen output. The Java providers (ModRecipeProvider, ModModelProvider,
+# ModLanguageProvider, ...) are the source of truth - this directory is their mirror.
+src/generated/
+
+# Audio assets - not code.
+music/
+src/main/resources/**/*.ogg
+
+# Procedurally-generated texture PNGs - tools/textures.py is the source of truth for
+# every one of these (see PLAN.md); the pixels themselves carry no architecture.
+src/main/resources/**/*.png

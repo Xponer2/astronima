@@ -24,7 +24,20 @@ public final class ModNetworking {
         event.registrar("1").playToClient(
                 AstraFieldReadingPayload.TYPE,
                 AstraFieldReadingPayload.STREAM_CODEC,
-                (payload, context) -> play.xponer.astronima.client.render.AstraGlowFx.accept(payload));
+                (payload, context) -> {
+                    play.xponer.astronima.client.render.AstraGlowFx.accept(payload);
+                    play.xponer.astronima.client.AstraFieldHud.accept(payload);
+                });
+
+        event.registrar("1").playToClient(
+                RadiationStatusPayload.TYPE,
+                RadiationStatusPayload.STREAM_CODEC,
+                (payload, context) -> play.xponer.astronima.client.RadiationHud.accept(payload));
+
+        event.registrar("1").playToClient(
+                SolarStormStatusPayload.TYPE,
+                SolarStormStatusPayload.STREAM_CODEC,
+                (payload, context) -> play.xponer.astronima.client.SolarStormHud.accept(payload));
 
         event.registrar("1").playToServer(
                 MachineSettingPayload.TYPE,

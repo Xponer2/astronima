@@ -1,4 +1,4 @@
-// 26.1.2	2026-09-17T18:08:57.0372995	Loot Tables
+// 26.1.2	2026-09-18T11:36:29.1370956	Loot Tables
 d00383545a9d1e33333760447bdf11c3d829e874 data/astronima/loot_table/blocks/acoustic_foam.json
 8628d0d38564d379188fb89ba6c8387b5c4f3671 data/astronima/loot_table/blocks/airlock_controller.json
 94a61c6ed8e56adb50146035ae723ffd930223ef data/astronima/loot_table/blocks/alarm.json
@@ -24,6 +24,7 @@ f593bc254b4aa4f6de0aac3c691953e3d49d0f9c data/astronima/loot_table/blocks/cryo_c
 9de52d58746735852db0361432c009804858c5fb data/astronima/loot_table/blocks/downs_cell.json
 39d62b2e4b1ade7b6d27db3146baa9f2e89617bf data/astronima/loot_table/blocks/electrolysis_cell.json
 a836cab22167a9adc04a695955dfca66ef784297 data/astronima/loot_table/blocks/etch_station.json
+476cadf8635f4d904363a919b9afa419ee75fd01 data/astronima/loot_table/blocks/exercise_equipment.json
 8edc8c139524f0c50f15d8c3e14b3610bcc0ba3c data/astronima/loot_table/blocks/fluidized_bed.json
 5e2a3f8a6779a321da6ddcd67664d6663cdc8aa1 data/astronima/loot_table/blocks/fluorite_ore.json
 e1a3151b4a50cdb68040dedaa3e447d8d65bdefd data/astronima/loot_table/blocks/freeze_dryer.json
@@ -48,6 +49,7 @@ bac948c55baf8f246b505d716e4f5003dbee5963 data/astronima/loot_table/blocks/ilmeni
 810d71445a6e939c4b8c46d2e233afb08d275d93 data/astronima/loot_table/blocks/induction_furnace.json
 7d19d60cd9a7c3bbd3884b45de70b4c1836e7b74 data/astronima/loot_table/blocks/insulated_hull_plate.json
 bdd071aa09e0b3ce465af27da24b3d6ed5c2e507 data/astronima/loot_table/blocks/iron_smelter.json
+c53ad2b2cb8833a3934a8cdbc7d13bcda596fe1a data/astronima/loot_table/blocks/lbnp_sleeping_bag.json
 76a3b64067cb9f5b7d3cebc160ffc9e180041f69 data/astronima/loot_table/blocks/magnetic_separator.json
 cefad38466d6750385cb8916c75e03ba85a8a51e data/astronima/loot_table/blocks/metal_rich_ore.json
 299fcc80f3aeab2ee0597c718facf7c4ccf96718 data/astronima/loot_table/blocks/microscope.json

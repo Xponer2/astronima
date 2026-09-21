@@ -21,11 +21,9 @@ import java.util.Locale;
  * Gamma only; there is no neutron channel because nothing in this mod produces a neutron yet
  * (design/radiation.md §0).
  *
- * <p><strong>No live-while-held HUD yet</strong> — the same honest gap {@link AstraFieldMeterItem}
- * already carries for the same reason: a right-click report satisfies rule 7 (the player can
- * check exposure before it becomes dangerous), and a continuously-updating overlay is real
- * additional client scope (a new payload, a render layer, an icon) that this phase's own hazard
- * does not depend on to be instrumentable. Named here rather than silently deferred.
+ * <p>The live readout is {@code client.RadiationHud} while held, and a right-click prints the
+ * same reading to chat as a fallback — the same shape {@code CoherenceMeterItem} already
+ * established, closing the "no live HUD yet" gap this class's own javadoc used to name.
  */
 public class GeigerCounterItem extends Item {
 

@@ -1,16 +1,28 @@
 {
   "variants": {
-    "age=0": {
+    "age=0,radiation_hardened=false": {
       "model": "astronima:block/hydroponic_crop_stage0"
     },
-    "age=1": {
+    "age=0,radiation_hardened=true": {
+      "model": "astronima:block/hydroponic_crop_stage0"
+    },
+    "age=1,radiation_hardened=false": {
       "model": "astronima:block/hydroponic_crop_stage1"
     },
-    "age=2": {
+    "age=1,radiation_hardened=true": {
+      "model": "astronima:block/hydroponic_crop_stage1"
+    },
+    "age=2,radiation_hardened=false": {
       "model": "astronima:block/hydroponic_crop_stage2"
     },
-    "age=3": {
+    "age=2,radiation_hardened=true": {
+      "model": "astronima:block/hydroponic_crop_stage2"
+    },
+    "age=3,radiation_hardened=false": {
       "model": "astronima:block/hydroponic_crop_stage3"
+    },
+    "age=3,radiation_hardened=true": {
+      "model": "astronima:block/hydroponic_crop_stage3_hardened"
     }
   }
 }

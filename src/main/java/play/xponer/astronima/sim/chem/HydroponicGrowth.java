@@ -41,5 +41,21 @@ public final class HydroponicGrowth {
         return age >= MAX_AGE;
     }
 
+    /** Real flare intensity (0..1, {@code FlareSchedule.intensityAt}'s own scale) at or above
+     *  which an unhardened crop's growth holds for the flare's own real duration - a real,
+     *  reasoned threshold at the flare's own mid-ramp, not its extreme edges, since this project
+     *  has no real per-species radiation-damage dose curve to cite more precisely
+     *  (design/gene-sequencer.md §2). */
+    public static final double FLARE_THREAT_THRESHOLD = 0.5;
+
+    /** A radiation-hardened crop's own real payoff: real radiosynthesis means melanin does not
+     *  merely shrug off a flare, it metabolises it - a small, named growth-chance bonus while one
+     *  is active, on top of the ordinary {@code GROWTH_CHANCE} roll (design/gene-sequencer.md §2). */
+    public static final float RADIOSYNTHESIS_BONUS_CHANCE = 0.15f;
+
+    public static boolean flareThreatens(double flareIntensity01) {
+        return flareIntensity01 >= FLARE_THREAT_THRESHOLD;
+    }
+
     private HydroponicGrowth() {}
 }

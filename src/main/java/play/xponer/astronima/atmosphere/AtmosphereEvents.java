@@ -97,9 +97,17 @@ public final class AtmosphereEvents {
                     Atmosphere.TICK_INTERVAL / 20.0, diagnosis);
             // Lasting damage accumulates from what the diagnosis already says, so there is one
             // list of what is wrong with the player rather than two that can disagree.
+            // The honest gravity threshold is a flat dimension fact, not a position-dependent one
+            // (design/gravity-debt.md §0/§7) - the whole asteroid is always far below it today.
+            // Real vanilla sleep, not a parallel proximity check, decides whether the LBNP bag's
+            // real countermeasure is active (design/gravity-debt.md §3).
+            boolean lowGravity = level.dimension() == ModDimensions.ASTEROID_LEVEL;
+            boolean lbnpCountered = lowGravity && player.getSleepingPos()
+                    .map(bedPos -> level.getBlockState(bedPos).is(ModBlocks.LBNP_SLEEPING_BAG.get()))
+                    .orElse(false);
             play.xponer.astronima.physio.Chronics.tick(player, Atmosphere.TICK_INTERVAL / 20.0,
                     diagnosis, play.xponer.astronima.physio.Infections.isSevere(player)
-                            || radiationSevere(player));
+                            || radiationSevere(player), lowGravity, lbnpCountered);
             // Real macronutrient reserves drain on the same real clock (design/macronutrients.md
             // §3f) - not gated on diagnosis, since a starving body is starving whether or not the
             // room is doing anything to it.
@@ -1008,6 +1016,51 @@ public final class AtmosphereEvents {
         PacketDistributor.sendToPlayer(player, play.xponer.astronima.network.CoherenceStatusPayload.of(breakdown));
     }
 
+    /** Streams the geiger counter's own real gamma dose rate and accumulated body dose, on the
+     *  same cadence {@link #onCoherenceHudSync} already uses, while one is held — closing the
+     *  "no live HUD yet" gap {@code design/radiation.md} §4 already named and planned. */
+    @SubscribeEvent
+    private static void onRadiationHudSync(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)
+                || !(player.level() instanceof ServerLevel level)
+                || player.tickCount % Atmosphere.TICK_INTERVAL != 0) {
+            return;
+        }
+        if (!player.getMainHandItem().is(ModItems.GEIGER_COUNTER.get())
+                && !player.getOffhandItem().is(ModItems.GEIGER_COUNTER.get())) {
+            return;
+        }
+        BlockPos eyePos = BlockPos.containing(player.getEyePosition());
+        double rateSvPerH = play.xponer.astronima.atmosphere.RadiationSources
+                .totalGammaSvPerH(level, eyePos, player.getEyePosition());
+        double bodyDoseSv = player.getData(ModAttachments.RADIATION_DOSE);
+        PacketDistributor.sendToPlayer(player, new play.xponer.astronima.network.RadiationStatusPayload(
+                (float) rateSvPerH, (float) bodyDoseSv));
+    }
+
+    /** Streams the solar storm forecaster's own real advance notice - current flare intensity and
+     *  real ticks until the next flare's own scheduled start - on the same cadence every other HUD
+     *  instrument uses, while one is held (design/hostile-rock-2.md §1). Reuses this class's own
+     *  {@link #FLARE_SEED} field (declared above) rather than a second copy of the same constant. */
+    @SubscribeEvent
+    private static void onSolarStormHudSync(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)
+                || !(player.level() instanceof ServerLevel level)
+                || player.tickCount % Atmosphere.TICK_INTERVAL != 0) {
+            return;
+        }
+        if (!player.getMainHandItem().is(ModItems.SOLAR_STORM_FORECASTER.get())
+                && !player.getOffhandItem().is(ModItems.SOLAR_STORM_FORECASTER.get())) {
+            return;
+        }
+        long gameTime = level.getGameTime();
+        double intensity = SkyEventOverride.resolveFlareIntensity(gameTime, FLARE_SEED);
+        long ticksUntilNext = play.xponer.astronima.sim.sky.FlareSchedule
+                .nextFlareStart(gameTime, FLARE_SEED) - gameTime;
+        PacketDistributor.sendToPlayer(player, new play.xponer.astronima.network.SolarStormStatusPayload(
+                (float) intensity, ticksUntilNext));
+    }
+
     /**
      * Streams the astra field's own real, depletion-aware density at a player's real position, to
      * every player in the asteroid dimension, on the same cadence the coherence meter already
@@ -1039,7 +1092,7 @@ public final class AtmosphereEvents {
         double density = play.xponer.astronima.astra.AstraFieldStorage.get(level)
                 .densityAt(player.getBlockX(), player.getBlockY(), player.getBlockZ(), baseline, level.getGameTime());
 
-        PacketDistributor.sendToPlayer(player, new AstraFieldReadingPayload((float) density));
+        PacketDistributor.sendToPlayer(player, new AstraFieldReadingPayload((float) density, (float) baseline));
     }
 
     /** Must match {@code AsteroidSkyRenderer.FLARE_SEED} exactly — one real flare schedule read

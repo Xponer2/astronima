@@ -30,11 +30,20 @@ import play.xponer.astronima.Astronima;
 import play.xponer.astronima.atmosphere.Atmosphere;
 import play.xponer.astronima.atmosphere.AtmosphereEvents;
 import play.xponer.astronima.atmosphere.SkyExposure;
+import play.xponer.astronima.block.ExerciseEquipmentBlock;
 import play.xponer.astronima.block.HydroponicCropBlock;
 import play.xponer.astronima.sim.chem.HydroponicGrowth;
+import play.xponer.astronima.gravity.OsteopeniaEffect;
 import play.xponer.astronima.physio.CarriedMacronutrition;
+import play.xponer.astronima.physio.Chronics;
 import play.xponer.astronima.physio.Nutrition;
 import play.xponer.astronima.physio.NutritionEvents;
+import play.xponer.astronima.sim.physio.Chronic;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import play.xponer.astronima.item.GeneSequencerItem;
+import play.xponer.astronima.sim.MoldGrowth;
+import play.xponer.astronima.sim.gene.PcrAmplification;
+import play.xponer.astronima.sim.sky.SkyEventOverride;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import play.xponer.astronima.block.GasPortBlock;
@@ -299,6 +308,11 @@ public final class PlayerScenarios {
     private static final Object ANAEROBIC_DIGESTER_RUNS_WITH_NO_POWER_AT_ALL =
             SCENARIOS.register("scenario_anaerobic_digester_runs_with_no_power_at_all",
                     () -> PlayerScenarios::anaerobicDigesterRunsWithNoPowerAtAllAndMakesRealBiogasAndFertilizer);
+
+    @SuppressWarnings("unused")
+    private static final Object RADIATION_HARDENED_CROP_SURVIVES_A_REAL_FLARE =
+            SCENARIOS.register("scenario_radiation_hardened_crop_survives_a_real_flare",
+                    () -> PlayerScenarios::radiationHardenedCropSurvivesAndBenefitsFromARealFlareWhileAnUnhardenedOneHolds);
 
     @SuppressWarnings("unused")
     private static final Object DATA_CELL_LOGS_AND_RETURNS_A_REAL_CRATE =
@@ -809,6 +823,11 @@ public final class PlayerScenarios {
     private static final Object A_SECOND_EVA_SUIT_CAN_BE_BUILT_FROM_SCRATCH = SCENARIOS.register(
             "scenario_a_second_eva_suit_can_be_built_from_scratch",
             () -> PlayerScenarios::aSecondEvaSuitCanBeBuiltFromScratchAndStartsJustAsBroken);
+
+    @SuppressWarnings("unused")
+    private static final Object LOW_GRAVITY_ACCRUES_OSTEOPENIA_AND_ITS_TWO_COUNTERS_ACTUALLY_COUNTER_IT =
+            SCENARIOS.register("scenario_low_gravity_accrues_osteopenia_and_its_two_counters_actually_counter_it",
+                    () -> PlayerScenarios::lowGravityAccruesOsteopeniaAndItsTwoCountersActuallyCounterIt);
 
     // ------------------------------------------------------------------ scenarios
 
@@ -1779,6 +1798,124 @@ public final class PlayerScenarios {
                 play.xponer.astronima.block.entity.AnaerobicDigesterBlockEntity.SLOT_OUTPUT).isEmpty()) {
             helper.fail("An empty digester produced fertilizer from nothing");
             return;
+        }
+        helper.succeed();
+    }
+
+    /**
+     * <em>"I sample a mature mold colony, verify a marker, and apply it to a mature crop - does
+     * hardening actually stick, survive harvest, and consume the sample? And when I force a real
+     * flare, does the hardened crop keep growing while an identical unhardened one just holds?"</em>
+     *
+     * <p>Through the real door {@link GeneSequencerItem#sampleMold}/{@link
+     * GeneSequencerItem#applyToCrop} already are - no gametest for the screen itself, the same
+     * honest scope {@code DishBody} already has (design/gene-sequencer.md §3d); the marker is
+     * verified directly here, since the real claim under test is what a verified marker does, not
+     * the PCR/gel puzzle that produces one.
+     */
+    private static void radiationHardenedCropSurvivesAndBenefitsFromARealFlareWhileAnUnhardenedOneHolds(
+            GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Atmosphere atmosphere = Atmosphere.get(level);
+
+        BlockPos moldPos = new BlockPos(1, 2, 1);
+        helper.setBlock(moldPos, ModBlocks.MOLD.get().defaultBlockState()
+                .setValue(BlockStateProperties.AGE_3, MoldGrowth.MAX_AGE));
+        BlockPos absMold = helper.absolutePos(moldPos);
+        ItemStack sequencer = new ItemStack(ModItems.GENE_SEQUENCER.get());
+        if (!GeneSequencerItem.sampleMold(level, absMold, sequencer)) {
+            helper.fail("Sampling a mature mold colony should succeed");
+            return;
+        }
+        if (!GeneSequencerItem.sampleOf(sequencer).hasSample()) {
+            helper.fail("A successful sample should be loaded onto the sequencer");
+            return;
+        }
+
+        BlockPos cropAPos = new BlockPos(3, 2, 3);
+        helper.setBlock(cropAPos.below(), ModBlocks.HULL_PLATE.get().defaultBlockState());
+        helper.setBlock(cropAPos, ModBlocks.HYDROPONIC_CROP.get().defaultBlockState()
+                .setValue(BlockStateProperties.AGE_3, HydroponicGrowth.MAX_AGE));
+        BlockPos absCropA = helper.absolutePos(cropAPos);
+
+        if (GeneSequencerItem.applyToCrop(level, absCropA, sequencer)) {
+            helper.fail("A sampled but unverified sequencer should never apply hardening");
+            return;
+        }
+
+        GeneSequencerItem.setSample(sequencer, GeneSequencerItem.sampleOf(sequencer)
+                .withPcrResult(PcrAmplification.Result.AMPLIFIED).readAsVerified());
+        if (!GeneSequencerItem.applyToCrop(level, absCropA, sequencer)) {
+            helper.fail("A verified sequencer applied to a mature crop should succeed");
+            return;
+        }
+        if (!level.getBlockState(absCropA).getValue(HydroponicCropBlock.RADIATION_HARDENED)) {
+            helper.fail("Applying a verified marker should set real, persistent hardening");
+            return;
+        }
+        if (GeneSequencerItem.sampleOf(sequencer).hasSample()) {
+            helper.fail("Applying the marker should consume the loaded sample");
+            return;
+        }
+
+        // Harvest it - hardening is a real genetic trait and must survive, the same real "still
+        // the same plant" fact this design names (design/gene-sequencer.md §3e).
+        level.setBlockAndUpdate(absCropA, level.getBlockState(absCropA)
+                .setValue(BlockStateProperties.AGE_3, HydroponicGrowth.HARVESTED_AGE));
+        if (!level.getBlockState(absCropA).getValue(HydroponicCropBlock.RADIATION_HARDENED)) {
+            helper.fail("Harvesting should never reset a real genetic trait");
+            return;
+        }
+
+        // The row that matters most: the exact same real forced flare holds an unhardened crop
+        // and does not hold the hardened one, at the same real regrowth stage a harvested
+        // hardened plant would actually be at.
+        BlockPos cropBPos = new BlockPos(6, 2, 6);
+        helper.setBlock(cropBPos.below(), ModBlocks.HULL_PLATE.get().defaultBlockState());
+        helper.setBlock(cropBPos, ModBlocks.HYDROPONIC_CROP.get().defaultBlockState()
+                .setValue(BlockStateProperties.AGE_3, HydroponicGrowth.HARVESTED_AGE));
+        BlockPos absCropB = helper.absolutePos(cropBPos);
+
+        for (BlockPos abs : new BlockPos[] {absCropA, absCropB}) {
+            if (SkyExposure.sunlightAt(level, abs) <= 0) {
+                helper.fail("No sunlight on a crop under open sky at " + abs);
+                return;
+            }
+            atmosphere.invalidate(abs);
+            RoomState room = atmosphere.roomTouching(abs);
+            if (room == null) {
+                helper.fail("Setup failed: no room touches the crop at " + abs);
+                return;
+            }
+            for (Gas gas : Gas.values()) {
+                room.removeGas(gas, room.gases().get(gas));
+            }
+            room.addGasAt(Gas.CARBON_DIOXIDE, HydroponicGrowth.CO2_PER_GROWTH_MOL * 100, 293.15);
+            room.addGasAt(Gas.WATER_VAPOR, 10.0, 293.15);
+        }
+
+        SkyEventOverride.setFlareIntensity(1.0);
+        try {
+            RandomSource random = level.getRandom();
+            for (int i = 0; i < 400; i++) {
+                HydroponicCropBlock.simulateTick(level, absCropA, random);
+                HydroponicCropBlock.simulateTick(level, absCropB, random);
+            }
+            int hardenedAge = level.getBlockState(absCropA).getValue(BlockStateProperties.AGE_3);
+            int unhardenedAge = level.getBlockState(absCropB).getValue(BlockStateProperties.AGE_3);
+            if (unhardenedAge != HydroponicGrowth.HARVESTED_AGE) {
+                helper.fail("An unhardened crop should hold, no loss, through a real forced flare"
+                        + " - advanced to age " + unhardenedAge);
+                return;
+            }
+            if (!(hardenedAge > HydroponicGrowth.HARVESTED_AGE)) {
+                helper.fail("A radiation-hardened crop should keep growing through the exact same"
+                        + " real forced flare that holds an unhardened one - stuck at age "
+                        + hardenedAge);
+                return;
+            }
+        } finally {
+            SkyEventOverride.clearFlareOverride();
         }
         helper.succeed();
     }
@@ -11029,6 +11166,85 @@ public final class PlayerScenarios {
                 play.xponer.astronima.sim.suit.SuitSubsystem.HELMET_SEAL)) {
             helper.fail("the real repair verb ran but the subsystem still does not read as "
                     + "working on a freshly built suit");
+            return;
+        }
+        helper.succeed();
+    }
+
+    /**
+     * <em>"I force a real player into real low gravity with no counter for a real, long stretch -
+     * does real osteopenia insult actually accrue, and does it measurably lower my real max
+     * health? An identical player who exercises partway through - does that claw back real
+     * insult, leaving less than the untreated control? An identical player sleeping in the LBNP
+     * bag for the back half of the same stretch - does it truly leave new insult unchanged for
+     * that half, neither growing nor shrinking? And does none of this ever touch scarred lungs or
+     * marrow damage, which have no real cause present here?"</em>
+     *
+     * <p>Through the real door {@link Chronics#tick}/{@link Chronics#exercise} already are, with
+     * a real long stretch of real seconds in one call rather than waiting real ticks out - the
+     * same shape the macronutrient scenario above already uses for a slow real-time system - and
+     * through {@link OsteopeniaEffect#apply}, the exact method real per-tick ticking calls: a
+     * {@code GameTestHelper} mock player is a bare, unspawned {@code Player} that never receives
+     * a real {@code EntityTickEvent} (verified against the real decompiled source, rule 2), so
+     * this is the only door that proves the real attribute actually moves.
+     */
+    private static void lowGravityAccruesOsteopeniaAndItsTwoCountersActuallyCounterIt(
+            GameTestHelper helper) {
+        Player noCounter = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player exerciser = helper.makeMockPlayer(GameType.SURVIVAL);
+        Player lbnpSleeper = helper.makeMockPlayer(GameType.SURVIVAL);
+
+        // A real, long stretch - enough to move max health by a real, visible amount without
+        // ever fully scarring (osteopenia's own effect is continuous, not a threshold flip).
+        double half = 1500.0;
+
+        Chronics.tick(noCounter, half * 2, java.util.Map.of(), false, true, false);
+
+        Chronics.tick(exerciser, half, java.util.Map.of(), false, true, false);
+        Chronics.exercise(exerciser, ExerciseEquipmentBlock.SESSION_RECOVERY_SECONDS);
+        Chronics.tick(exerciser, half, java.util.Map.of(), false, true, false);
+
+        Chronics.tick(lbnpSleeper, half, java.util.Map.of(), false, true, false);
+        double lbnpInsultAtHalfway = Chronics.of(lbnpSleeper).insultOf(Chronic.Condition.OSTEOPENIA);
+        Chronics.tick(lbnpSleeper, half, java.util.Map.of(), false, true, true);
+        double lbnpInsultAtEnd = Chronics.of(lbnpSleeper).insultOf(Chronic.Condition.OSTEOPENIA);
+
+        double noCounterInsult = Chronics.of(noCounter).insultOf(Chronic.Condition.OSTEOPENIA);
+        double exerciserInsult = Chronics.of(exerciser).insultOf(Chronic.Condition.OSTEOPENIA);
+
+        if (noCounterInsult <= 0) {
+            helper.fail("A real, long stretch of forced low gravity with no counter at all should"
+                    + " accrue real osteopenia insult - got " + noCounterInsult);
+            return;
+        }
+        if (!(exerciserInsult < noCounterInsult)) {
+            helper.fail("A real countermeasure exercise session partway through should leave less"
+                    + " accumulated osteopenia insult than an identical stretch with no counter at"
+                    + " all - no counter: " + noCounterInsult + ", exerciser: " + exerciserInsult);
+            return;
+        }
+        if (Math.abs(lbnpInsultAtEnd - lbnpInsultAtHalfway) > 1e-9) {
+            helper.fail("Sleeping in the LBNP bag should leave osteopenia insult exactly where it"
+                    + " was for that stretch - neither growing nor shrinking - it moved from "
+                    + lbnpInsultAtHalfway + " to " + lbnpInsultAtEnd + " while it was in use");
+            return;
+        }
+
+        Chronic noCounterBody = Chronics.of(noCounter);
+        if (noCounterBody.insultOf(Chronic.Condition.SCARRED_LUNGS) != 0
+                || noCounterBody.insultOf(Chronic.Condition.MARROW_DAMAGE) != 0) {
+            helper.fail("Forced low gravity alone should never touch scarred lungs or marrow"
+                    + " damage - neither real cause was present here");
+            return;
+        }
+
+        double baseMaxHealth = noCounter.getAttribute(Attributes.MAX_HEALTH).getBaseValue();
+        OsteopeniaEffect.apply(noCounter);
+        double realMaxHealth = noCounter.getAttributeValue(Attributes.MAX_HEALTH);
+        if (!(realMaxHealth < baseMaxHealth)) {
+            helper.fail("Accumulating real osteopenia insult should measurably lower a real"
+                    + " player's own max health attribute - base " + baseMaxHealth + ", got "
+                    + realMaxHealth);
             return;
         }
         helper.succeed();

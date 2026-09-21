@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "astronima:hull_plate",
+    "F": "astronima:reinforced_frame",
+    "P": "astronima:metal_billet"
+  },
+  "pattern": [
+    "BFB",
+    "P P",
+    "BFB"
+  ],
+  "result": {
+    "id": "astronima:exercise_equipment"
+  }
+}

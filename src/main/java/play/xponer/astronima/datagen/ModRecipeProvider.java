@@ -75,6 +75,8 @@ public class ModRecipeProvider extends RecipeProvider {
         map.put("astronima:kapton_tape", ModItems.KAPTON_TAPE.get());
         map.put("astronima:acoustic_foam", ModBlocks.ACOUSTIC_FOAM.get());
         map.put("astronima:sleeping_bag", ModBlocks.SLEEPING_BAG.get());
+        map.put("astronima:lbnp_sleeping_bag", ModBlocks.LBNP_SLEEPING_BAG.get());
+        map.put("astronima:exercise_equipment", ModBlocks.EXERCISE_EQUIPMENT.get());
         map.put("astronima:water_electrolyzer", ModBlocks.WATER_ELECTROLYZER.get());
         map.put("astronima:sabatier_reactor", ModBlocks.SABATIER_REACTOR.get());
         map.put("astronima:bosch_reactor", ModBlocks.BOSCH_REACTOR.get());
@@ -100,6 +102,7 @@ public class ModRecipeProvider extends RecipeProvider {
         map.put("astronima:carbon_composite_plate", ModItems.CARBON_COMPOSITE_PLATE.get());
         map.put("astronima:algae_bioreactor", ModBlocks.ALGAE_BIOREACTOR.get());
         map.put("astronima:anaerobic_digester", ModBlocks.ANAEROBIC_DIGESTER.get());
+        map.put("astronima:gene_sequencer", ModItems.GENE_SEQUENCER.get());
         map.put("astronima:data_cell", ModItems.DATA_CELL.get());
         map.put("astronima:storage_frame", ModBlocks.STORAGE_FRAME.get());
         map.put("astronima:storage_drive", ModBlocks.STORAGE_DRIVE.get());
@@ -160,6 +163,7 @@ public class ModRecipeProvider extends RecipeProvider {
         map.put("astronima:rtg", ModBlocks.RTG.get());
         map.put("astronima:rtg_core", ModItems.RTG_CORE.get());
         map.put("astronima:geiger_counter", ModItems.GEIGER_COUNTER.get());
+        map.put("astronima:solar_storm_forecaster", ModItems.SOLAR_STORM_FORECASTER.get());
         map.put("astronima:gas_valve", ModBlocks.GAS_VALVE.get());
         map.put("astronima:tholin_clump", ModItems.THOLIN_CLUMP.get());
         map.put("astronima:seismic_probe", ModItems.SEISMIC_PROBE.get());

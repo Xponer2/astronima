@@ -53,6 +53,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.KAPTON_TAPE.get());
                         output.accept(ModItems.ACOUSTIC_FOAM.get());
                         output.accept(ModItems.SLEEPING_BAG.get());
+                        output.accept(ModItems.LBNP_SLEEPING_BAG.get());
+                        output.accept(ModItems.EXERCISE_EQUIPMENT.get());
                         output.accept(ModItems.WATER_ELECTROLYZER.get());
                         output.accept(ModItems.SABATIER_REACTOR.get());
                         output.accept(ModItems.BOSCH_REACTOR.get());
@@ -70,6 +72,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.CROP_WASTE.get());
                         output.accept(ModItems.ANAEROBIC_DIGESTER.get());
                         output.accept(ModItems.FERTILIZER.get());
+                        output.accept(ModItems.GENE_SEQUENCER.get());
                         output.accept(ModItems.TROILITE_ROASTER.get());
                         output.accept(ModItems.HALITE_ORE.get());
                         output.accept(ModItems.DOWNS_CELL.get());
@@ -103,6 +106,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.RTG.get());
                         output.accept(ModItems.RTG_CORE.get());
                         output.accept(ModItems.GEIGER_COUNTER.get());
+                        output.accept(ModItems.SOLAR_STORM_FORECASTER.get());
                         output.accept(ModItems.VR_SIMULATION_POD.get());
                         output.accept(ModItems.SULFURIC_ACID.get());
                         output.accept(ModItems.AMMONIA_HEAT_PIPE.get());

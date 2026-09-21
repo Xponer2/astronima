@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ASTRO_SURVIVAL - SPACE_CODEX</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Space Mono & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from Design System -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#303030",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary": "#00363a",
+                        "surface-bright": "#393939",
+                        "surface-tint": "#00dbe9",
+                        "outline": "#849495",
+                        "on-surface": "#e5e2e1",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "surface-container": "#202020",
+                        "surface-container-highest": "#353535",
+                        "primary-container": "#00f0ff",
+                        "surface-dim": "#131313",
+                        "error": "#ffb4ab",
+                        "secondary": "#ffcb8d",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "surface": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-low": "#1b1b1c",
+                        "inverse-on-surface": "#303030",
+                        "on-primary-container": "#006970",
+                        "on-primary-fixed-variant": "#004f54",
+                        "primary-fixed-dim": "#00dbe9",
+                        "on-surface-variant": "#b9cacb",
+                        "secondary-container": "#ffa504",
+                        "background": "#131313",
+                        "surface-variant": "#353535",
+                        "outline-variant": "#3b494b",
+                        "on-secondary-container": "#684100",
+                        "tertiary-fixed": "#e4e2e1",
+                        "error-container": "#93000a",
+                        "primary": "#dbfcff",
+                        "secondary-fixed": "#ffddb7",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#f8f5f5",
+                        "primary-fixed": "#7df4ff",
+                        "on-secondary": "#462a00",
+                        "on-error": "#690005",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-container": "#5f5e5e",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "secondary-fixed-dim": "#ffb95c",
+                        "on-primary-fixed": "#002022",
+                        "tertiary-container": "#dbd9d8",
+                        "inverse-primary": "#006970"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "slot-size": "64px",
+                        "pixel-unit": "4px",
+                        "margin": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Mono"],
+                        "body-lg": ["JetBrains Mono"],
+                        "body-md": ["JetBrains Mono"],
+                        "headline-lg": ["Space Mono"],
+                        "mono-data": ["JetBrains Mono"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "mono-data": ["13px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "1px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Blocky Sci-Fi Aesthetic & Grid Background */
+        body {
+            background-color: theme('colors.background');
+            background-image: 
+                linear-gradient(to right, #252525 1px, transparent 1px),
+                linear-gradient(to bottom, #252525 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Bevels for Depth */
+        .outset-bevel {
+            border-top: 2px solid theme('colors.surface-bright');
+            border-left: 2px solid theme('colors.surface-bright');
+            border-bottom: 2px solid theme('colors.surface-container-lowest');
+            border-right: 2px solid theme('colors.surface-container-lowest');
+        }
+        
+        .outset-bevel:active {
+            border-top: 2px solid theme('colors.surface-container-lowest');
+            border-left: 2px solid theme('colors.surface-container-lowest');
+            border-bottom: 2px solid theme('colors.surface-bright');
+            border-right: 2px solid theme('colors.surface-bright');
+        }
+
+        .inset-bevel {
+            border-top: 2px solid theme('colors.surface-container-lowest');
+            border-left: 2px solid theme('colors.surface-container-lowest');
+            border-bottom: 2px solid theme('colors.surface-bright');
+            border-right: 2px solid theme('colors.surface-bright');
+        }
+
+        /* Pixel Cursor */
+        .pixel-cursor::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface docked full-width top-0 h-16 border-b-4 border-surface-container-highest flex justify-between items-center w-full px-6 ml-60 max-w-[calc(100%-15rem)] fixed z-50">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-lg text-headline-lg text-primary-container">ASTRO_SURVIVAL</h1>
+<nav class="hidden md:flex gap-6">
+<!-- Active: Wiki -->
+<a class="font-label-caps text-label-caps text-primary-container border-b-2 border-primary-container hover:text-primary active:opacity-80 pb-1" href="#">Wiki</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary active:opacity-80 pb-1" href="#">Recipes</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary active:opacity-80 pb-1" href="#">Map</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary active:opacity-80 pb-1" href="#">Status</a>
+</nav>
+</div>
+<div class="flex gap-4">
+<button class="text-primary-container hover:text-primary active:opacity-80">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+</button>
+<button class="text-primary-container hover:text-primary active:opacity-80">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="bg-surface-container dark:bg-surface-container font-body-md text-body-md w-60 h-screen border-r-4 border-surface-container-highest fixed left-0 top-0 h-full flex flex-col z-40">
+<div class="p-6 border-b-2 border-surface-container-highest inset-bevel bg-surface-container-low mb-4">
+<img class="w-16 h-16 mx-auto mb-4 border-2 border-primary-container p-1 bg-surface-dim" data-alt="A pixel-art style portrait of an astronaut helmet with neon cyan reflections on the visor, set against a dark void background. The aesthetic is rugged, low-fidelity survival tech, reminiscent of vintage computer interfaces with stark blacks and bright cyan highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6V2hccraaO4sKNJ1QrVJpFXIj8BqFGuFDgqsxXOsner6NBbrUylXPemeRnhVQu7uHUFcol3Uy2N3EDB8Zpp8qDTzPG4QEYNY1hc7NMQTeFD4XHnMMB9nay_RElQodibpUwZPjdrNU49OPJwqXUHW-0HZVCXymgvCSRyavoxvtMCRuuBRpOi7C6UvDNUk6KzYIBK1mBnltUVCSQwSqpdusB8_yE7Qcxq1dPCfTEwI4N2sKxeAwZSZRCg"/>
+<h2 class="font-headline-md text-headline-md text-primary-container uppercase tracking-widest text-center">SPACE_CODEX</h2>
+<p class="font-mono-data text-mono-data text-on-surface-variant text-center mt-2">V0.4.2-ALPHA</p>
+</div>
+<nav class="flex-1 overflow-y-auto px-2">
+<!-- Active: Energy (Example default for landing) -->
+<a class="flex items-center gap-4 bg-surface-container-highest text-primary-container border-2 border-primary-container shadow-[inset_2px_2px_0px_#00f0ff] p-4 mb-2 hover:bg-surface-container-high hover:text-primary-fixed active:translate-x-0.5 active:translate-y-0.5" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-label-caps text-label-caps">Energy</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high p-4 mb-2 hover:bg-surface-container-high hover:text-primary-fixed active:translate-x-0.5 active:translate-y-0.5 border-2 border-transparent" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label-caps text-label-caps">Life Support</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-container-high p-4 mb-2 hover:bg-surface-container-high hover:text-primary-fixed active:translate-x-0.5 active:translate-y-0.5 border-2 border-transparent" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps">Mechanics</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-60 pt-24 px-8 pb-16 min-h-screen">
+<!-- Welcome Header -->
+<div class="mb-12 border-b-2 border-surface-container-highest pb-6">
+<h2 class="font-headline-lg text-headline-lg text-primary-container pixel-cursor">ENGINEERING_CODEX v4.9</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Accessing local database... 4,892 entries found. Select a module to begin.</p>
+</div>
+<!-- Pinned Entries (Grid of Inventory Slots) -->
+<section>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container">push_pin</span>
+                PINNED_SCHEMATICS
+            </h3>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Slot 1 -->
+<div class="bg-surface-container-highest p-4 outset-bevel hover:bg-surface-bright cursor-pointer active:translate-y-[2px] active:translate-x-[2px] transition-colors group">
+<div class="bg-surface-dim w-slot-size h-slot-size mx-auto inset-bevel flex items-center justify-center mb-4 group-hover:border-primary-container">
+<span class="material-symbols-outlined text-3xl text-primary-container" style="font-variation-settings: 'FILL' 1;">solar_power</span>
+</div>
+<p class="font-mono-data text-mono-data text-center text-on-surface group-hover:text-primary-container">Solar Array Mk.II</p>
+<div class="w-full h-2 bg-surface-dim mt-2 flex gap-1">
+<div class="h-full w-1/4 bg-primary-container"></div>
+<div class="h-full w-1/4 bg-primary-container"></div>
+<div class="h-full w-1/4 bg-primary-container"></div>
+<div class="h-full w-1/4 bg-surface-container-highest"></div>
+</div>
+</div>
+<!-- Slot 2 -->
+<div class="bg-surface-container-highest p-4 outset-bevel hover:bg-surface-bright cursor-pointer active:translate-y-[2px] active:translate-x-[2px] transition-colors group">
+<div class="bg-surface-dim w-slot-size h-slot-size mx-auto inset-bevel flex items-center justify-center mb-4 group-hover:border-primary-container">
+<span class="material-symbols-outlined text-3xl text-primary-container" style="font-variation-settings: 'FILL' 1;">air</span>
+</div>
+<p class="font-mono-data text-mono-data text-center text-on-surface group-hover:text-primary-container">CO2 Scrubber</p>
+<div class="w-full h-2 bg-surface-dim mt-2 flex gap-1">
+<div class="h-full w-1/4 bg-primary-container"></div>
+<div class="h-full w-1/4 bg-primary-container"></div>
+<div class="h-full w-1/4 bg-surface-container-highest"></div>
+<div class="h-full w-1/4 bg-surface-container-highest"></div>
+</div>
+</div>
+<!-- Slot 3 -->
+<div class="bg-surface-container-highest p-4 outset-bevel hover:bg-surface-bright cursor-pointer active:translate-y-[2px] active:translate-x-[2px] transition-colors group">
+<div class="bg-surface-dim w-slot-size h-slot-size mx-auto inset-bevel flex items-center justify-center mb-4 border-error group-hover:border-error">
+<span class="material-symbols-outlined text-3xl text-error" style="font-variation-settings: 'FILL' 1;">propane_tank</span>
+</div>
+<p class="font-mono-data text-mono-data text-center text-error group-hover:text-error">O2 Tank (CRITICAL)</p>
+<div class="w-full h-2 bg-surface-dim mt-2 flex gap-1">
+<div class="h-full w-1/4 bg-error"></div>
+<div class="h-full w-1/4 bg-surface-container-highest"></div>
+<div class="h-full w-1/4 bg-surface-container-highest"></div>
+<div class="h-full w-1/4 bg-surface-container-highest"></div>
+</div>
+</div>
+<!-- Slot 4 -->
+<div class="bg-surface-container-highest p-4 outset-bevel hover:bg-surface-bright cursor-pointer active:translate-y-[2px] active:translate-x-[2px] transition-colors group">
+<div class="bg-surface-dim w-slot-size h-slot-size mx-auto inset-bevel flex items-center justify-center mb-4 group-hover:border-primary-container">
+<span class="material-symbols-outlined text-3xl text-primary-container" style="font-variation-settings: 'FILL' 1;">memory</span>
+</div>
+<p class="font-mono-data text-mono-data text-center text-on-surface group-hover:text-primary-container">Logic Circuit</p>
+<div class="w-full h-2 bg-surface-dim mt-2 flex gap-1">
+<div class="h-full w-1/4 bg-primary-container"></div>
+<div class="h-full w-1/4 bg-primary-container"></div>
+<div class="h-full w-1/4 bg-primary-container"></div>
+<div class="h-full w-1/4 bg-primary-container"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Search/Query Bar -->
+<section class="mt-12">
+<div class="bg-surface-container-highest inset-bevel p-6 flex gap-4 items-center">
+<span class="material-symbols-outlined text-primary-container">search</span>
+<input class="bg-surface-dim inset-bevel flex-1 p-3 font-mono-data text-mono-data text-primary-container focus:outline-none focus:border-primary-container placeholder:text-on-surface-variant" placeholder="QUERY_DATABASE..." type="text"/>
+<button class="bg-surface-container-low outset-bevel px-6 py-3 font-label-caps text-label-caps text-primary-container hover:bg-surface-bright active:translate-y-[2px] active:translate-x-[2px]">EXECUTE</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest font-mono-data text-mono-data text-outline dark:text-outline fixed bottom-0 right-0 w-[calc(100%-15rem)] h-8 border-t-2 border-surface-container-highest flex justify-between items-center px-4 z-50">
+<span class="font-label-caps text-label-caps text-on-surface">COORD: X-128 Y-64 Z+2048 | SECTOR_04</span>
+<div class="flex gap-4">
+<a class="text-outline hover:text-primary-container cursor-pointer" href="#">Version Log</a>
+<a class="text-outline hover:text-primary-container cursor-pointer" href="#">Bug Report</a>
+<a class="text-outline hover:text-primary-container cursor-pointer" href="#">API</a>
+</div>
+</footer>
+</body></html>

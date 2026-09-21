@@ -1,4 +1,4 @@
-// 26.1.2	2026-09-17T18:08:57.0231867	Astronima recipes
+// 26.1.2	2026-09-19T08:33:23.2023938	Astronima recipes
 114cdbd752843b6416ce6c8389f347cc996615e6 data/astronima/advancement/recipes/misc/acoustic_foam.json
 846bf33d6ad2763fe1af4e7154471f290f1d5476 data/astronima/advancement/recipes/misc/airlock_controller.json
 8d8b4e79ad29360e53733e1038434d50210467b5 data/astronima/advancement/recipes/misc/alarm.json
@@ -40,6 +40,7 @@ e6f5589562978ccdcd31f6f69dd865553e4b39b7 data/astronima/advancement/recipes/misc
 7c31a0616a6d3c83f70cf590c119b13f7769468d data/astronima/advancement/recipes/misc/electrolysis_cell.json
 2ba1fed6d4b3951297639ce41849fa66cf37eac3 data/astronima/advancement/recipes/misc/etch_station.json
 4bc1c2df122c533ab63ca669267fcdb101b09947 data/astronima/advancement/recipes/misc/eva_suit.json
+4a9f7ac4e0318050fd0b2c5902b009d0d0becfef data/astronima/advancement/recipes/misc/exercise_equipment.json
 6f954cf8fe39d782a253900f7a9571e908623cb4 data/astronima/advancement/recipes/misc/filter_calcium_h.json
 ca017bdc28a41e47fd04ef30820bd70349140d0a data/astronima/advancement/recipes/misc/filter_calcium_k.json
 753830368967cf12d12dc4736039987a97943e4f data/astronima/advancement/recipes/misc/filter_forbidden_oiii.json
@@ -67,6 +68,7 @@ d181362df1099c74ed68ed69e9541ce3af6cb801 data/astronima/advancement/recipes/misc
 8fea20e70fb65e65dc9c7c3a905dd1ec619c3dd0 data/astronima/advancement/recipes/misc/gate_or.json
 f94213a5823c9582bb4487c5f1394f20633fd52f data/astronima/advancement/recipes/misc/gate_xor.json
 dfc5d18701582e5fded82dd643dc9f11db4445e0 data/astronima/advancement/recipes/misc/geiger_counter.json
+fa4e64178552e554dc6cff79a0488980f7d860d6 data/astronima/advancement/recipes/misc/gene_sequencer.json
 edd509d08d4f3b464d5f7eba1e7fa2196537beb0 data/astronima/advancement/recipes/misc/glow_stick.json
 f35af779e7e67418f08286f5386c961e7bbc4b4d data/astronima/advancement/recipes/misc/grab_rail.json
 06782f50bca2bde31d6934e9e30fb4de1914eb8f data/astronima/advancement/recipes/misc/graphitizer.json
@@ -88,6 +90,7 @@ d875680c680c1617f3f1f7713cad513b0e75d296 data/astronima/advancement/recipes/misc
 1ef4632ecdb1e425d19d5587a207af4743e8a2ce data/astronima/advancement/recipes/misc/iron_smelter.json
 95ba967e880ace6e5167f3822461d57ba5a9705a data/astronima/advancement/recipes/misc/kapton_tape.json
 8f65268cd67cad364850b5860e235810b84e39ce data/astronima/advancement/recipes/misc/latch_set.json
+8b57c183f9336e500ebe6cdf79ced87170dadc12 data/astronima/advancement/recipes/misc/lbnp_sleeping_bag.json
 938661d9613906a9a5471b86dc0d19c625c783c6 data/astronima/advancement/recipes/misc/lithium_hydroxide_cartridge.json
 a59c4ec1bd41d697a9a1324a9ca8c53eb862acd8 data/astronima/advancement/recipes/misc/macro_plate.json
 6f7ef48f410d1003c96c2292036392df81627c85 data/astronima/advancement/recipes/misc/magnetic_boots.json
@@ -136,6 +139,7 @@ ceb87c554ab95a7ee4443f3bc94ce42294e7482f data/astronima/advancement/recipes/misc
 10382fad922f2e963b8944330b65694f7930f0c9 data/astronima/advancement/recipes/misc/sls_printer.json
 b13e856b99ce35ba53d065f0bdc526c4427f2853 data/astronima/advancement/recipes/misc/solar_array.json
 c92ea547884f171682b5c28f10e167fc2f63a850 data/astronima/advancement/recipes/misc/solar_retort.json
+12a9f1f30b6f53b117ac6d41683ae29b993cb5c3 data/astronima/advancement/recipes/misc/solar_storm_forecaster.json
 a172e8f195902eed42b970d95c23c4abe783889d data/astronima/advancement/recipes/misc/spectral_plate.json
 411be8cbdc69b8b822744e390278d6a2c65b0704 data/astronima/advancement/recipes/misc/spectrograph.json
 7c5d0b2465f528df59bed42bfba74156287d63d4 data/astronima/advancement/recipes/misc/storage_drive.json
@@ -200,6 +204,7 @@ b66b86d3d07c285a6f4cbb6fd1e93e6b175ea02a data/astronima/recipe/dose.json
 08f340bd5774b4f3ee36c686eaa8f374c4cffb9a data/astronima/recipe/electrolysis_cell.json
 3f6839f91cbf3f6e107baf16c566ad16cdc16fa3 data/astronima/recipe/etch_station.json
 dd396790cf2acee1e17f7984ab7dade48c40a84a data/astronima/recipe/eva_suit.json
+c52b4e5d882004f65d791cb550f8024ee9d73198 data/astronima/recipe/exercise_equipment.json
 f42fb28f70d5137df859dee41ce6946825d02ef9 data/astronima/recipe/filter_calcium_h.json
 0f4d39616c7f4aae18c4d718a99f88645934a17b data/astronima/recipe/filter_calcium_k.json
 b0819d25801211c1c396ca79a446a9b91b7e7952 data/astronima/recipe/filter_forbidden_oiii.json
@@ -227,6 +232,7 @@ caf119e6fb9dbbf9959563d61afd7872fa047bb9 data/astronima/recipe/gate_nand.json
 b78ea030e44a5db807b77152e4b777c742c88605 data/astronima/recipe/gate_or.json
 0c445d509162321bd076276acf8b9020eb2a5dd5 data/astronima/recipe/gate_xor.json
 ae9298e4da1685b0796f82a80ffcb6536cb44c86 data/astronima/recipe/geiger_counter.json
+0152e99dd6eb45e1d8bedcf63187edf4a78d52aa data/astronima/recipe/gene_sequencer.json
 3494393b79284e1cf164a6ca098fbaac6b4d3286 data/astronima/recipe/glow_stick.json
 1c4560cde79951a2c6efb5cee7128b077d175eac data/astronima/recipe/grab_rail.json
 1c63ccfb90bbd90d8a787d459d45c3f6f144deb8 data/astronima/recipe/graphitizer.json
@@ -248,6 +254,7 @@ b2838a01eb2ef4e16da76a1207880f779fe548e0 data/astronima/recipe/iron_ingot_from_h
 121804bce8a77a73b69feedd46f7ee93b34637be data/astronima/recipe/iron_smelter.json
 f58d71beb11c5d4c9e6b53b24d049eb83b7668ea data/astronima/recipe/kapton_tape.json
 2baadead1dc7778cf127ebad7726e9b6debe8bc4 data/astronima/recipe/latch_set.json
+a7bf2514a0edddcef4f523d41642b9d85d44bd10 data/astronima/recipe/lbnp_sleeping_bag.json
 2136507c6c7997006a363b8e001aee835f8beb01 data/astronima/recipe/lithium_hydroxide_cartridge.json
 5c307ccd1f14cafc718cfe4b658ba2046ad9886e data/astronima/recipe/macro_plate.json
 56a921add82a0e756ebb51b99b8932e74b12d31e data/astronima/recipe/magnetic_boots.json
@@ -296,6 +303,7 @@ b3ec75915d57468e036ac182469b3101525ddd4f data/astronima/recipe/sleeping_bag.json
 94d0cd2ca804a745b82b6e5dc5736eed57729f21 data/astronima/recipe/sls_printer.json
 54243bee4b4747cd5e7fcb108e5654c32818ea49 data/astronima/recipe/solar_array.json
 0b9f1519f4d5016cc93c0fc5a2a14b53488725c8 data/astronima/recipe/solar_retort.json
+b474162fc6acbfd7e30619db6a20f8fd8450b260 data/astronima/recipe/solar_storm_forecaster.json
 35cd0b305a2aa6a036fac5602861cc16f17db86a data/astronima/recipe/spectral_plate.json
 d4bf1b2b58595b4b40ea8b273598b653d953bd10 data/astronima/recipe/spectrograph.json
 24e2477aeb377f49e65c244b3df430f1da21d11f data/astronima/recipe/storage_drive.json

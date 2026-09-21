@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "astronima:block/sleeping_bag",
+    "bag": "astronima:block/sleeping_bag"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 3, 16],
+      "faces": {
+        "north": {"uv": [0, 13, 16, 16], "texture": "#bag"},
+        "south": {"uv": [0, 13, 16, 16], "texture": "#bag"},
+        "east": {"uv": [0, 13, 16, 16], "texture": "#bag"},
+        "west": {"uv": [0, 13, 16, 16], "texture": "#bag"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#bag"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#bag"}
+      }
+    }
+  ]
+}

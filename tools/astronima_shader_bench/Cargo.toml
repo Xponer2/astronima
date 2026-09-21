@@ -1,0 +1,10 @@
+[package]
+name = "astronima_shader_bench"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+wgpu = "0.20"
+winit = "0.30"
+env_logger = "0.11"
+log = "0.4"

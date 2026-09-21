@@ -13,8 +13,16 @@ bin/
 # Minecraft run directories
 run/
 run-data/
+run-client2/
 runs/
+
+# Rust build output (tools/astronima_shader_bench)
+target/
 
 # OS
 Thumbs.db
 .DS_Store
+
+# Regeneratable local caches / logs - not source
+graphify-out/
+logs/

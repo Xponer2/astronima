@@ -121,7 +121,8 @@ public final class Tiers {
                 "astronima:sls_printer", "astronima:sintered_frame",
                 "astronima:cracking_tower", "astronima:polymerizer", "astronima:polyethylene",
                 "astronima:mylar", "astronima:kapton_tape", "astronima:acoustic_foam",
-                "astronima:sleeping_bag", "astronima:water_electrolyzer",
+                "astronima:sleeping_bag", "astronima:lbnp_sleeping_bag",
+                "astronima:exercise_equipment", "astronima:water_electrolyzer",
                 "astronima:sabatier_reactor", "astronima:bosch_reactor",
                 "astronima:carbon_powder", "astronima:troilite_roaster",
                 "astronima:sulfuric_acid_plant", "astronima:sulfuric_acid",
@@ -138,7 +139,10 @@ public final class Tiers {
                 "astronima:graphitizer", "astronima:graphite_powder",
                 // Real crop waste is the digester's own real feedstock (design/anaerobic-digestion.md)
                 // - it cannot sit any earlier than crop_waste does.
-                "astronima:anaerobic_digester", "astronima:fertilizer");
+                "astronima:anaerobic_digester", "astronima:fertilizer",
+                // Its own real purpose needs a mature hydroponic_crop to apply a verified marker
+                // to - it cannot sit any earlier than that does (design/gene-sequencer.md).
+                "astronima:gene_sequencer");
 
         place(Tier.METAL,
                 "astronima:cold_forge", "astronima:metal_billet", "astronima:tool_head",
@@ -198,7 +202,7 @@ public final class Tiers {
                 "astronima:silica_aerogel",
                 // Needs precision_bearing/control_board/insulated_hull_plate - the same rung
                 // the cryo family above already sits at (design/radiation.md).
-                "astronima:rtg", "astronima:geiger_counter",
+                "astronima:rtg", "astronima:geiger_counter", "astronima:solar_storm_forecaster",
                 // Needs circuit_plate (design/halogens.md §33) - a rung later than the rest of
                 // the halogens/HF family up in Chemistry, which is why it sits down here instead.
                 "astronima:cleanroom_controller",

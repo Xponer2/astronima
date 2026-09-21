@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "astronima:gas_seal",
+    "astronima:gas_seal",
+    "astronima:sleeping_bag"
+  ],
+  "result": {
+    "id": "astronima:lbnp_sleeping_bag"
+  }
+}

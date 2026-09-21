@@ -56,6 +56,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ModItems.KAPTON_TAPE.get(), "Kapton Tape");
         add(ModBlocks.ACOUSTIC_FOAM.get(), "Acoustic Foam");
         add(ModBlocks.SLEEPING_BAG.get(), "Sleeping Bag");
+        add(ModBlocks.LBNP_SLEEPING_BAG.get(), "LBNP Sleeping Bag");
+        add(ModBlocks.EXERCISE_EQUIPMENT.get(), "Exercise Equipment");
         add(ModBlocks.WATER_ELECTROLYZER.get(), "Water Electrolyzer");
         add(ModBlocks.SABATIER_REACTOR.get(), "Sabatier Reactor");
         add(ModBlocks.BOSCH_REACTOR.get(), "Bosch Reactor");
@@ -66,6 +68,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ModBlocks.ANAEROBIC_DIGESTER.get(), "Anaerobic Digester");
         add(ModItems.CROP_WASTE.get(), "Crop Waste");
         add(ModItems.FERTILIZER.get(), "Fertilizer");
+        add(ModItems.GENE_SEQUENCER.get(), "Gene Sequencer");
         add(ModBlocks.SULFURIC_ACID_PLANT.get(), "Sulfuric Acid Plant");
         add(ModBlocks.HEAVY_WATER_CELL.get(), "Heavy Water Cell");
         add(ModBlocks.CRYO_TANK.get(), "Cryo Tank");
@@ -75,6 +78,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ModBlocks.RTG.get(), "Radioisotope Thermoelectric Generator");
         add(ModItems.RTG_CORE.get(), "Sealed Radioisotope Capsule");
         add(ModItems.GEIGER_COUNTER.get(), "Geiger Counter");
+        add(ModItems.SOLAR_STORM_FORECASTER.get(), "Solar Storm Forecaster");
         add(ModBlocks.HALITE_ORE.get(), "Halite Ore");
         add(ModBlocks.DOWNS_CELL.get(), "Downs Cell");
         add(ModItems.SODIUM.get(), "Sodium");
@@ -401,6 +405,7 @@ public class ModLanguageProvider extends LanguageProvider {
 
         add("astronima.analyzer.header", "— Gas Analyzer —");
         add("astronima.geiger.header", "— Geiger Counter —");
+        add("astronima.solar_storm.header", "— Solar Storm Forecaster —");
         add("astronima.analyzer.vacuum", "No atmosphere: hard vacuum");
         add("astronima.analyzer.open_to_outside", "Unsealed: open to outside atmosphere");
         add("astronima.analyzer.room", "Sealed room: %s blocks | %s kPa | %s °C");
@@ -506,6 +511,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add("astronima.incubator.growing", "growing");
         add("astronima.dish.title", "Petri dish");
         add("astronima.dish.hold", "hold the stain button to pour alcohol");
+        add("astronima.gene_sequencer.title", "Gene sequencer");
+        add("astronima.gene_sequencer.hold", "hold the amplify button to run PCR");
         add("key.astronima.repair_hold", "Suit repair: hold to apply");
         add("astronima.codex.search", "search");
         add("astronima.codex.title", "Codex");
